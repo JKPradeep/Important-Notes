@@ -866,8 +866,9 @@ Oops Concept :
 
 	Coupling : Degree to which How one class depends on Other Class - Loose Coupling
 	
-	Cohesion : Library - Categorised Policy APIs in one class.. Customer API in other class --> Maintaining Cohesion - High Cohesion - Design a Class Properly
-	           It defines how one class related to other class.
+	Cohesion : Library - Categorised Policy APIs in one class.. Customer API in other class 
+				--> Maintaining Cohesion - High Cohesion - Design a Class Properly
+					It defines how one class related to other class.
 
 	Association : How objects communicate with each other 
 					one-to-one
@@ -906,29 +907,30 @@ Inheritance :
 	1. Single      	: 1 Parent - 1 Child
 	2. MultiLevel	: 1 GrandParent - 1 Parent - 1 Child
 	3. Hierarchical : 1 Parent - 2 Childs..
-	4. multiple 	: 2 Parent - 1 Child ------> Not possible in Java
+	4. *multiple 	: 2 Parent - 1 Child ------> Not possible in Java
 	5. hybrid		: Hierarchical + Single
 
 Encapsulation : Advantages
 	1. Using Getters & Setters -> Make Class Read Access / Write Access
-	2. Condition can be set like Age > 18 while saving date using setters
+	2. Condition can be set like Age > 18 while saving data using setters
 	3. Using Private data members -> Other Class can't access the data
 
 Polymorphism :
 	Ability of an Object to take Many Forms.
-	Every object extends Object Class by default. All java objects are Polymorphic
+	Every object extends 'Object' Class by default. All java objects are Polymorphic
 	 
-	Method Overloading / Static Polymorphism : Compile Time Polymorphism - within Class
+	Method Overloading / Static Polymorphism : CompileTime Polymorphism - within Class
 		1. Constructor Overloading	-  constr()		constr(int rollNo, String name) --  Parameters differs 
 		2. Operator Overloading 	- 	+ ()                                      
 		3. Method Overloading		-  add(int a)      add(int a, int b)            --  Parameters differs
 	
-	Method Overriding / Dynamic Polymorphism : Run Time Polymorphism  -  Min 2 Classes
+	Method Overriding / Dynamic Polymorphism : RunTime Polymorphism  -  Min 2 Classes
 		1. Method Overriding 		- Inheritance - extends - Parent Class, Child Class -- Method will be Overrided
-		* Atleast 2 Classes will be used
-		* Parameters, Return Type   will not differ -> Method Signature same -- ***AccessModifer can change*** 
+		* MethodName, ParametersType, ReturnType/covariant ReturnType   should Match 
+				
+*** A method signature in Java is the method’s name and parameterTypes (order also). Here return type, parameter names, and access modifier are not part of the signature
 		
- *** RunTime Polymorphism can't be achieved with Data members => Reference Object datamembers will be called. ***
+*** RunTime Polymorphism can't be achieved with Data members => Reference Object datamembers will be called. ***
  
 	P
 		a = 20
@@ -946,18 +948,33 @@ Polymorphism :
 * Covariant ReturnType : 
 			Child Class ReturnType can be used after JAVA 5
 			Eg : Parent method returnType : Object
-				 CAN USE Child method returnType  : String  (String is a Child Class to Object Class)
+				 Can Use Child method returnType  : String  (String is a Child Class to Object Class)
 				 
-				 Object b = "abc";
-				 object can be replaced with String
-				 String b = "abc";
+				 
+				class Animal {}
+
+				class Dog extends Animal {}
+
+
+				class Parent {
+					Animal getAnimal() {
+						return new Animal();
+					}
+				}
+
+				class Child extends Parent {
+					@Override
+					Dog getAnimal() { // Allowed: Dog is a subtype of Animal
+						return new Dog();
+					}
+				}
+
 ===================================================================================================================================
 
-Abstract Class - Abstract methods
-				 Atleast one abstract method in a Class => Should define class as Abstract
-				 All methods in Abstract Class by default is Public
-
-Need to define all abstract methods in an Implemented Class....***
+Abstract Class - 
+			 Atleast One Abstract Method in a Class => Should define class as Abstract
+			 All methods in Abstract Class by default is Public
+			 Define all abstract methods in an Implemented Class.
 
 Interface   - 100% Abstraction - No Implementation
 			- Can see MethodName Signature only
