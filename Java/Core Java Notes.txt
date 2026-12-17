@@ -590,13 +590,34 @@ import org.apache.commons.lang3.ObjectUtils;
 
 Question : Does Java is PassByValue or PassByReference ?
 Ans : PassByValue by default
+
+ public class PassByValueObject {
+
+    public static void changeEmployee(Employee e) {
+        e = new Employee();
+        e.name = "Rahul";
+    }
+
+    static void main(String[] args) {
+        Employee emp = new Employee();
+        emp.name = "Pradeep";
+
+        changeEmployee(emp);
+
+        System.out.println(emp.name);
+    }
+}
 	  
 	Difference :  
-	  PassByValue 	  : Copies same data in different address location and manipulates there. Will not impact Original address location & its data.
- 						Modifications made to arguments passed-in-by-value in the called function ---  can not affect the calling function
+	  PassByValue : 
+	  Definition: A copy of the actual variable's value is passed to the method.
+				- Changes made to the parameter do not change the original variable.
+				- The method works with its own copy.
  
-	  PassByReference : Changes values in original / Reference Address Memory location
-						Modifications made to arguments passed-in-by-reference in the called function ---  effect the calling function
+	  PassByReference : 
+	  Definition: The method receives access to the original variable through a reference, rather than receiving an independent copy of its value.
+				- Changes to the referenced variable can affect the caller's variable.
+				- Reassigning the reference can also affect the caller's variable in languages that support true pass-by-reference.
  
 ===================================================================================================================================
 
@@ -2752,3 +2773,8 @@ Java 17 Features :
 8. instantOf
 
 ===================================================================================================================================
+
+
+Java 25:
+Modifier 'public' is redundant for method 'main()' since Java 25
+static void main(String[] args) 
