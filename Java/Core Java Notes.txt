@@ -903,17 +903,17 @@ Oops Concept :
 								}
 
 
+Encapsulation : Advantages
+	1. Using Getters & Setters -> Make Class Read Access / Write Access
+	2. Condition can be set like Age > 18 while saving data using setters
+	3. Using Private data members -> Other Class can't access the data
+
 Inheritance :
 	1. Single      	: 1 Parent - 1 Child
 	2. MultiLevel	: 1 GrandParent - 1 Parent - 1 Child
 	3. Hierarchical : 1 Parent - 2 Childs..
 	4. *multiple 	: 2 Parent - 1 Child ------> Not possible in Java
 	5. hybrid		: Hierarchical + Single
-
-Encapsulation : Advantages
-	1. Using Getters & Setters -> Make Class Read Access / Write Access
-	2. Condition can be set like Age > 18 while saving data using setters
-	3. Using Private data members -> Other Class can't access the data
 
 Polymorphism :
 	Ability of an Object to take Many Forms.
@@ -932,17 +932,30 @@ Polymorphism :
 		
 *** RunTime Polymorphism can't be achieved with Data members => Reference Object datamembers will be called. ***
  
-	P
-		a = 20
-		m1 - parent
-	
-	C
-		a = 40
-		m1 - child
-	
-	P p = new C();
-	p.a  -> 20
-	p.m1 -> child
+	-----------------
+	Question : Upcasting - Inheritance Concept :  Refers to MethodOverriding (Will not consider any DataMembers to Overload)
+
+			class P {
+				int a = 20;
+				
+				void show() {
+					System.out.println("Parent Purpose..");
+				}
+			}
+
+
+			class C extends P {
+				int a = 40;
+				
+				void show() {
+					System.out.println("Child Purpose..");
+				} 
+			}
+			
+			P p = new C();
+			p.a; 	 	// 20				--- DataMembers - Considers  REFERENCE OBJECT - ParentClass Variable
+			p.show();	// Child Purpose..	--- Methods     - Considers INITIALISED OBJECT- ChildClass Method
+			
 
 
 * Covariant ReturnType : 
@@ -969,12 +982,13 @@ Polymorphism :
 					}
 				}
 
-===================================================================================================================================
+---------------------------------------------
 
 Abstract Class - 
 			 Atleast One Abstract Method in a Class => Should define class as Abstract
 			 All methods in Abstract Class by default is Public
 			 Define all abstract methods in an Implemented Class.
+
 
 Interface   - 100% Abstraction - No Implementation
 			- Can see MethodName Signature only
@@ -987,8 +1001,7 @@ Interface   - 100% Abstraction - No Implementation
 
 Diamond Problem - Multiple Inheritance is not possible
 
-	C1 extends P1, P2 - Accesibility of m1()
-	
+	C1 extends P1, P2 - Accesibility of m1()	
 		P1 - m1()  - Implementation1
 		P2 - m1()  - Implementation2
 
@@ -996,6 +1009,10 @@ Diamond Problem - Multiple Inheritance is not possible
 	C1 impements P1, P2 (Interfaces)
 		C1 - implements here only
 	
+
+Eg: 
+	Calculator - abstract class
+	Calci      - interface
 
 ===================================================================================================================================
 
@@ -1005,37 +1022,6 @@ Class      A (display)   B (display)
 
 Interface  A (display)   B (display)
 	                AB
-	
-===================================================================================================================================
-
-Eg: 
-	Calculator - abstract class
-	Calci      - interface
-
-
-Question : Upcasting - Inheritance Concept :  Refers to MethodOverriding (Will not consider any DataMembers to Overload)
-
-			class P {
-				int a = 20;
-				
-				void show() {
-					System.out.println("Parent Purpose..");
-				}
-			}
-
-
-			class C extends P {
-				int a = 40;
-				
-				void show() {
-					System.out.println("Child Purpose..");
-				} 
-			}
-			
-			P p = new C();
-			p.a; 	 	// 20				--- DataMembers - Considers  REFERNCE OBJECT - ParentClass Variable
-			p.show();	// Child Purpose..	--- Methods     - Considers INITIALISED OBJECT- ChildClass Method
-			
 
 ===================================================================================================================================
 
