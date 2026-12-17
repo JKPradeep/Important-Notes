@@ -1,0 +1,2754 @@
+16-12-2026
+
+										CORE JAVA
+										
+	Basics
+	Oop's - Object Oriented Programming
+	ExceptionHandling
+	
+	Collection
+	JDBC connection
+	
+	MultiThreading
+	
+	Java  8 features
+	Java 17 features - switch case
+	Java 21 - LTS
+	Java 25 - LTS
+	
+	Java 27
+	
+===========================================START OF BASICS========================================================================
+
+		JDK (Compiler + JRE)
+		JRE (libraries + JVM)
+		
+	SourceCode			compile				ByteCode         	JVM            MachineCode
+	(.java file)	----------------> 	 (.class file)    -------------->	   (.exe file)
+					javac fileName.java						java fileName
+
+** JVM architecture :
+1. Class Loader Subsystem:
+	Bootstrap Class Loader: Loads core Java classes as part of the Java runtime environment.
+	Extension Class Loader: Loads classes from the extensions directory.
+	Application Class Loader: Loads classes from the classpath, including user-defined classes.
+
+2. Runtime Data Areas:
+	Method Area (PermGen/Metaspace): Stores class structures, method information, and static variables.
+	Heap: Memory area used for object allocation and garbage collection. objects and arrays. shared across threads.
+	Java Stack: Each thread has its own Java Stack, storing local variables and partial results, and handling method invocation and return.
+	PC Registers: Program Counter registers for each thread, pointing to the currently executing instruction.
+	Native method stacks: support calls to native code.
+
+3. Execution Engine:
+	Interpreter: Reads and executes bytecode line by line. Simple but can be slow.
+	Just-In-Time (JIT) Compiler: Translates entire bytecode into native machine code for improved performance. Compiled code is cached for reuse.
+	* Garbage Collector: Manages the automatic memory management by reclaiming unused memory.
+
+
+4. Native Method Interface (NMI):
+	Allows the JVM to call and be called by native applications written in languages like C and C++.
+
+5. Java Native Interface (JNI):
+	Provides a standard interface for Java code to interact with applications and libraries written in other languages.
+
+6. Native Method Libraries:
+	Dynamic link libraries containing native methods, enabling Java applications to call functions written in languages like C.
+
+7. Security Manager and Java API:
+	Enforces security policies to protect the system from malicious code.
+	Provides the Java API (java.*) for interaction with the underlying system.
+
+8. Threading and Synchronization:
+	Manages the execution of multiple threads, allowing concurrent execution.
+	Provides synchronization mechanisms to control access to shared resources.
+
+9. JVM Options:
+	Various command-line options can be used to configure the JVM, such as setting memory limits, garbage collection algorithms, and more.
+
+===================================================================================================================================
+
+	Download JDK
+
+	EnV variables - User Variables - path Variable : c://....downloadedJdk /bin : JAVA_HOME
+	
+	IDE : Eclipse / STS / IntelliJ
+	Integrated Development Environment
+
+===================================================================================================================================
+
+	start Tomcat Server through cmd prompt using 'startup.bat' 
+	
+	CATALINA_HOME-C:\Program Files\Java\apache-tomcat-7.0.59\apache-tomcat-7.0.59
+	JAVA_HOME-C:\Program Files\Java\jdk1.8.0_25;
+	JRE_Home-C:\Program Files\Java\jre1.8.0_25\bin;
+	
+===================================================================================================================================
+
+Class  	- Blue Print that Object follows  (Contains properties & methods)
+	
+	Behaviour / method() 	- returnType
+	State / properties / data members / fields / attributes - 
+
+
+	AccessModifier class ClassName {
+		AccessModifier propertyName;			
+		AcccessModifier ReturnType methodName();
+	}
+
+
+	public class ClassName {
+
+		private propertyName;
+			
+		public void/int/String Name() {
+		
+			return propertyName;
+		}
+	}
+	
+--------------------------
+
+Two public classes can't be defined in single file
+public class Practice1 {
+
+
+}
+
+xxx public xxx class Employee {
+	
+}  -- Use without public here
+
+---------------------------
+
+InnerClass : Keep related code together
+
+Shadowing typically occurs when there is a name conflict between a member (variable or method) in the outer class and a member in the inner class. 
+In such cases, the inner class member will "shadow" the outer class member within the scope of the inner class.
+
+Class defined inside a Method.
+Class defined inside a Class.
+
+Hide implementation details: Users of Car don’t need to work with Engine directly.
+
+class Car {
+    private String model = "Civic";
+
+    class Engine {                 // Inner class
+        void start() {
+            System.out.println(model); // Can access Car's private fields
+        }
+    }
+}
+
+Car car = new Car();
+Car.Engine engine = car.new Engine();
+engine.start();
+
+===================================================================================================================================
+
+Access Modifiers / Specifiers  (public - protected - default - private) - Scope
+
+Access Level : 
+	1. public 		- Everywhere
+	2. protected 	- Within Package + derived Classes (even if present in other package)
+					 The protected members are inherited by the child classes and can access them as its own members.
+					 We can access protected members only by using child class reference.
+				 
+	3. default (without keyword) - Within Package
+	
+	4. private		- Within Class
+
+		Class 		- public
+		methods 	- public / private
+		properties 	- private
+
+
+** Nested Method : 
+	method1()
+	{
+		method2()
+	}
+
+The properties, methods, Class which are not declared using any access modifiers => considered as default
+
+Question :
+	Parent Method has Public access modifiers and Child has Private access modifiers.. Is it wrong ?
+	Ans: Gives Compilation Error. violates the rules of method overriding
+	
+	class Parent {
+		public void show() {
+			System.out.println("Parent Show");
+		}
+	}
+
+	class Child extends Parent {
+		// This would cause an error
+		@Override
+		private void show() {
+			System.out.println("Child Show");
+		}
+		....
+	}
+
+	
+	Reverse is Possible. Child can't be less visible compared to Parent
+
+
+===================================================================================================================================
+
+Student:
+
+	id 	name 		marks 	phoneNo 	schoolName  play() read()
+	1	pradeep		60		3485793		JNTU
+	2	jaya		90		3493895		JNTU
+
+===================================================================================================================================
+
+Java tokens : Keywords, Identifiers, literals/constants, special symbols/separators, operators, comments 
+
+Keywords : public, static, void, final.... Java Reserved words
+Identifiers : User assigned variable names - a, b...
+literals/constants :  20 is constant in a = 20
+
+		int a = 20;
+		
+special symbols/separators : [], {}, &, |, ? :
+operators : &&, ||, +, -, \
+comments : /*, //
+
+---------------
+
+public static void main(String[] args)
+
+public : public Keyword should be used with main method as Java Runtime should be able to access the main method to run the program as it is entry point in Java.
+
+static : 
+	static Keyword is used whenever we don't want to create an object of the class which can be accessed directly.
+	The main() method is declared static so that JVM can calls without creating an instance of the class. 
+	We must declare the main() function static as no class object is present when the Java Runtime starts. 
+	JVM can then load the class into the main memory and invoke the main() method.
+
+void : void Keyword doesn't need to return anything 
+
+* Access modifiers can be written in any order  : We can change the order of --- public static void as --- static public void 
+
+String args[] / String[] args - Used to retrieve any input from the command prompt
+
+
+
+System.out.println:
+System is a class which contains input (in), output(out), error(err) streams and println terminates output with a new line.
+
+===================================================================================================================================
+
+object - Real Time Entity
+
+Object Creation syntax:- 
+
+	ClassName objectName = new ClassName();  // with new keyword - memory will be allocated
+
+	Student s1 = new Student();
+	Student s2 = new Student();
+
+..................
+
+constructor - 	className & constructorName is same,
+				No returnType for Constructor
+				
+				Initialization Purpose.
+
+	DefaultConstructor : 	   Without Arguments
+	ParameterizedConstructor : Overrides DefaultConstructor
+
+
+Question : What are other possible ways to create an Object?
+	Java provides five ways to create an object.
+	1. Using new Keyword										
+	Employee e  = new Employee();
+	
+	2. Using clone() method
+	Employee e1 = (Employee) e.clone();
+	
+	3. Using newInstance() method of the Class class
+	Employee e1 = Employee.class.newInstance();
+	
+	4. Using newInstance() method of the Constructor class
+	Constructor<Employee> ec = Employee.class.getConstructor();
+	Employee e1 = ec.newInstance();
+	
+	5. Using Deserialization - ObjectInputStream to Object
+	FileInputStream file = new FileInputStream(filename); // reading an object from a file   
+	ObjectInputStream objectInputStream = new ObjectInputStream(file);   
+	Employee e1 = (Employee) objectInputStream.readObject();        //deserialize object  
+
+
+
+Question : How to Initialise an Object?
+	1. By reference variable - s.name = "Pradeep"
+	2. By method           - Setters
+	3. By constructor      - ParameterizedConstructor
+
+===================================================================================================================================
+
+Variables :
+
+Instance Variable : Declared Inside a Class, Outside a method - Object to be Created to access
+				  : 'static' keyword for instance variable - Sharing memory allocation - ClassName.varName (Not Needed to create an Object) - Static Variable / Class Variable.
+				  : Heap Memory
+				  : if not Initialised, the default values are String (null), int (0), Integer (null)
+				  
+				  : 'this' keyword refers to Instance Variable
+				  
+Local Variable : 	Inside a method - Directly accessible - Stack Memory
+					int a = 100; // No AccessModifier, Has to declare & initialise, Scope until that method..
+
+===================================================================================================================================
+
+Declaration, Instantiation, Initialization : 
+
+	int[] iary;			 // Declaration	 - Declaring Type to a variable
+	iary = new int[5]; 	// Instantiation - Instantiated Using 'new' keyword - Allocated a memory
+	iary[0] = 10; 	   // Initialization - Initialized with a value
+	
+	int[] a = {10, 20, 30, 40, 50}   // Declaration, Instantiation, Initialization
+	
+===================================================================================================================================
+
+Heap Memory vs Stack Memory :
+
+Heap Memory : Larger in size. 
+		      JVM throws the java.lang.OutOfMemoryError
+		      stores objects...
+		      It does not follow any order because it is a dynamic memory allocation
+	
+			  String Pool Area locates in Heap Memory.
+	
+		      
+Stack Memory : Stores items that have a very short life. 
+			   Smaller in size. 
+			   JVM throws the java.lang.StackOverFlowError
+ 			   stores variables, methods...
+ 			   It follows the LIFO order.
+ 				
+===================================================================================================================================
+
+DataTypes :
+
+	* Primitive :
+		int a = 20;         // 4 bytes
+		long k = 3l;		// 8 bytes
+		
+		float r = 5.99f;	// 4 bytes
+		double d = 89.9;    // 8 bytes
+		
+		char c = 'g';       // 2 bytes
+		
+		boolean f = true;   // 1 bit
+			
+	* Non primitive :
+		String name = "Pradeep";
+		
+
+Type Promotion : void m(long a) 
+
+Question:	Method call -> m(30) is possible => 30 int is promoted to long
+											  => Smaller value can be adjusted into Bigger
+
+
+Question : 
+		    // long a = null;	// compilation error
+		    long a=0; long a=0l 
+			String.valueOf(a);  // long to String Conversion
+		   
+		    Long b = null;   // null assignment 
+			b.toString()	// runtime - nullPointerException - toString() works on Wrapper classes, but not on Primitive datatypes
+
+
+Question :
+			Why Java is Not 100% Object Oriented ?  Java has Primitive DataTypes (int..)
+			Wrapper Class :  To wrap Primitive into Object form. - Auto-Boxing & Auto-Unboxing
+				int i = 10;
+				Integer i =10;
+
+
+*	Java does not allow direct casting from primitive types (like int) to generic types (R).
+
+*   Denote fields with Wrapper Classes (Integer), so that we won't miss Null Pointer Exception
+
+	stocks
+		{
+			"name":"Leela",
+			"todayValue":"-90",
+			"fundValue":"2324",
+			"profit":"309"  --- No Profit - Not sending this Field
+			"profit":null  --- No Profit - Not sending this Field
+		}
+		
+Question :
+			BigDecimal a = new BigDecimal(932226.54645); - High Precision / RoundOff ------------
+			
+
+Question :			
+			String s1 = "Pradeep";
+			s1 = "Kasi Pradeep";
+			
+===================================================================================================================================
+
+Keywords:
+
+static  :   static is used for a constant variable / method that is same for every instance of a class 
+			variables, methods, blocks 
+
+			variable	-	static String schoolName; (sharing Memory)
+			method		-	JVM calls for main method (Common)  - No need to create Object for main method Class....
+								A static method belongs to the class rather than the object of a class.
+								A static method can be invoked without the need for creating an instance of a class.
+								A static method can access static data member and can change the value of it.
+								
+			block		-	First static block is executed Every time 
+
+		** static methods can't be overridden. - No @Override
+		Parent Class - public static void play(){}
+		Child Class  - public static void play(){}  -- Can't be Overriden, But we can write like this. Compile Time we can know, which is called 
+													-- It is called Method-Hiding (Not Method-Overriding)
+		
+
+final	:
+			Class		- Can't Extend
+			method		- Can't Override
+			variable	- Can't Assign again (Can't Change Value) 
+			
+
+this.   : Instance Variable
+
+super   : Immediate Parent Class Variables / Methods / Constructors - Should use super keyword in Child Classes only
+			 super.var
+			 super.method()
+			 super() -> default
+			
+			class P {				
+				int a = 20;
+				m(){
+				
+				}
+			}
+			
+			class C extends P {
+				int a = 40;
+				super.a;
+				m(){
+				
+				}
+			}
+				
+===================================================================================================================================
+
+Loops : 
+
+	for
+	
+	while
+	
+	do while loop
+	
+	nested for
+	
+	break, continue
+	
+	foreach - Advance for loop	
+	for(Type var : object) {
+	
+	}
+
+===================================================================================================================================
+
+Conditions :
+
+	if - else if - else
+	
+	Switch Statement (case)
+	
+	Ternary Operator :  condition ? Exp1 (if true) : Exp12 (if false)
+
+===================================================================================================================================
+
+Operators :
+
+	<  >  <=  >=  ==  !=
+	&&  || 
+
+===================================================================================================================================
+
+Wrapper Classes : Here Wrapper Class is the Object form of a Primitive DataType
+
+	String		- Wrapper Classes
+	
+	
+	Integer a = 10;  - Wrapper Classes
+	Autoboxing and UnBoxing
+	int a = 10;  - Primitive Datatypes
+
+===================================================================================================================================
+
+DataType Conversion :
+
+1.  Given String.. & Convert to primitive 'int'
+    int i = Integer.parseInt(s)
+
+2.  Given primitive int.. & Convert to String
+	String st = String.valueOf(i)
+
+3. Given ObjectForm Integer a = 0 & Convert to String
+	a.toString()
+
+===================================================================================================================================
+
+enum : Fixed set of constants 
+* enum return object, to convert it to string, use toString() method
+
+--------------------------------------------------------------------------
+
+Switch statement:
+
+* colon(:) symbol Replaced  with '->' (RightSide Arrow) symbol ===> eliminates 'break' statement
+	case Thursday, Friday, Saturday :
+	case Thursday, Friday, Saturday ->
+	
+
+* using comma (,) separation, we can check multiple scenarios in a single case statement
+  eg: switch(day) {
+		case Monday, Tuesday, Wednesday ->
+			System.out.println("WFH");
+
+refer tricky.Question5.enumdemo in corejava programming questions
+
+===================================================================================================================================
+
+Multiple Arguments in a method :
+
+	m1(int... a)  -> 3 dots
+	
+===================================================================================================================================
+
+	Parent : Animal a
+	Child : 	Dog d
+
+* instanceof :
+			d instanceof Animal  //true
+			d instanceof Dog     //true
+
+
+* upcasting and downcasting :
+	
+	Dog d  = new Dog();
+	Animal a = new Dog();  // upcasting -> Parent Reference / Parent Object can accommodate Child Object
+		* Methods of Dog will be Initialized. new Dog() -> Memory of Dog is created
+
+
+	Dog d1 = (Dog) a;      // downcasting
+	
+===================================================================================================================================
+
+* Use '==' for Primitive dataTypes (No Methods) 
+* Use 'equals' Method for Objects (String)
+	
+	int rollNo;
+	String name;
+	
+	* rollNo == rollNo1;
+	
+	* Objects.equals(name, name1) 
+	  name.equals(name1)          // String - Internally In String Class - Calling Objects.equals(s1, s2)
+	
+===================================================================================================================================
+
+java.util.Objects	
+* Objects.nonNull(obj);
+  obj.isEmpty(); 
+  obj.size();
+
+Require Library :
+Apache Commons Lang : StringUtils.reverse(inputString);
+					  ObjectUtils.defaultIfNull(inputString, "Default Value");
+import org.apache.commons.lang3.ObjectUtils;					  
+
+===================================================================================================================================
+
+*	String s = "kasi";
+			
+	char c = s.charAt(1);        // Input Index
+	boolean b = s.startsWith("a");
+
+	int i = s.indexOf("a");      // Returns the index within this string of the first occurrence
+	int j = s.lastIndexOf("a");  // Returns the index within this string of the last occurrence 
+
+
+	System.out.println(c + "-" + b + "-" + i + "-" + j); // a-false-1-1
+	
+===================================================================================================================================
+
+Question : Does Java is PassByValue or PassByReference ?
+Ans : PassByValue by default
+	  
+	Difference :  
+	  PassByValue 	  : Copies same data in different address location and manipulates there. Will not impact Original address location & its data.
+ 						Modifications made to arguments passed-in-by-value in the called function ---  can not affect the calling function
+ 
+	  PassByReference : Changes values in original / Reference Address Memory location
+						Modifications made to arguments passed-in-by-reference in the called function ---  effect the calling function
+ 
+===================================================================================================================================
+
+lang Package :
+
+	Every Class in Java is a Child class to Object Class
+
+	Methods in Object Class (java.lang.Object)
+
+1. toString()
+
+	public String toString() {
+        return getClass().getName() + "@" + Integer.toHexString(hashCode());
+    }
+
+
+		Decimal Number	4-bit Binary Number	Hexadecimal Number
+		0							0000	0
+		1							0001	1
+		2							0010	2
+		3							0011	3
+		4							0100	4
+		5							0101	5
+		6							0110	6
+		7							0111	7
+		8							1000	8
+		9							1001	9
+		10							1010	A
+		11							1011	B
+		12							1100	C
+		13							1101	D
+		14							1110	E
+		15							1111	F
+		16						0001 0000	10 (1+0)
+		17						0001 0001	11 (1+1)
+ 
+	
+
+2. hashCode()
+
+	hashCode is Not address of the Object
+	For every Object, a unique No. generated by JVM
+	JVM use Hashcode for saving data into Hashing Related DataStructures (HashTable, HashMap, HashSet) - Buckets
+	Searching will become easy with Hashing
+	HashCode generates on basis of Address using some Hashing Algorithm
+
+
+3. equals()
+
+	To Check Equality of Objects
+	
+	public boolean equals(Object obj) {
+        return (this == obj);
+    }
+	
+	Difference between == and .equals() method?
+	Inside Object Class .equals() referring to '==' only ==> Reference Comparison
+	** In General, '==' Reference Comparison (i.e., Address Comparison, Content Comparison),
+
+
+	**  Override .equals() refers to Content Comparison
+	** Anyhow we have '==' for Reference comparison, So Override .equals() for Content Comparison.
+	
+
+** String, StringBuffer, StringBuilder
+	
+	a. String 		: Immutable    (A new Object is created for every change, String is Preferable when content is Fixed and won't change Frequently)
+	   String s = new String("kasi");  // Reference is created in stack, Values created in String Pool
+									  // String Pool is a pool of Strings stored in Java Heap Memory
+	
+	b. StringBuffer	: Mutable and Thread Safe  - synchronized    
+	   (All required changes will be performed on existing Object only. 
+	   Only one Thread is allowed to operate on StringBuffer Object at a time which may create Performance Problem)
+	
+	c. StringBuilder : Mutable and Thread Not Safe  
+	   (All required changes will be performed on existing Object only.
+	   Multiple Threads can operate at a time, NonSynchronized version of StringBuffer)			
+	
+	String is Preferable when content is Fixed and won't change Frequently
+	StringBuffer is Preferable when content is not Fixed and keep on change Frequently, ThreadSafety required
+	StringBuilder is Preferable when content is not Fixed and keep on change Frequently, ThreadSafety not required
+	
+	
+	* How to create Our Own Immutable Class ??
+		final keyword for Class - Not to Extends  class -- /'Overide)//
+		No Setters
+		fields with private, final
+		Parameterized Constructor  - Values can be given at Object Creation
+		
+	
+	* Final Vs Immutability ??
+		final Variable;
+		immutable Object; // immutable is not a keyword.. Once an instance is created, its state cannot be changed.
+	
+	This ImmutableClass example uses the final keyword to create an immutable class with final fields. 
+	
+	// final is a keyword wheareas immutablility is a nature
+	
+	Question: How Substring causes Memory Leak in JAVA ? How Substring works in JAVA ?
+	
+-------------------------
+
+* String.intern() method puts the string in the String pool (or) refers to another String object from the string pool having the same value.
+ 
+ content Comparison
+
+	String s1 = new String("Kasi");
+	String s2 = new String("Kasi");
+
+	s1==s2 // false
+	
+
+	String s1 = new String("Kasi").intern();  // creates/refers in StringPool
+	String s2 = new String("Kasi").intern();
+
+	s1==s2 // true
+
+-----------------
+
+Question : hashCode() and equals() contract ?
+	Ans : If we Override equals() method for content comparison. We must override hashcode() also. 
+			bcz there might be a possibility that 2 objects may fall into different buckets which is Incorrect
+
+
+
+	When you override the equals() method to provide a custom content-based comparison for objects, 
+	it is recommended to also override the hashCode() method. 
+	This is necessary to maintain the contract between equals() and hashCode() as specified in the Object class documentation and 
+	to ensure proper behavior when objects are used in hash-based collections such as HashMap or HashSet. Here's why:
+
+	Consistency:
+	The hashCode() method should consistently return the same value for objects that are considered equal according to the equals() method.
+	If two objects are equal, their hash codes must be the same, ensuring consistency in hash-based collections.
+
+	Performance:
+	Hash-based collections use the hash code of objects to distribute them across buckets for efficient storage and retrieval.
+	If equals() is overridden but hashCode() is not, hash-based collections might not work correctly, leading to degraded performance.
+
+	Contractual Agreement:
+	The Object class in Java defines a contract between equals() and hashCode().
+	If two objects are equal (a.equals(b) returns true), their hash codes must be equal (a.hashCode() == b.hashCode()).
+	If you violate this contract, you may encounter unexpected behavior when using objects in hash-based collections.
+
+Scenario : List of Employees, Need to identify Duplicate Objects.
+	Answer : Override equals() and hashcode() method for Content Comparison.
+			Stream - distict will work on this equals() method now
+			Override hashcode() --- Objects.hash(all properties)...
+			
+
+	
+	Q: How to identify duplicate objects in java?
+	Ans: The class should override both equals and hashcode methods
+
+-----------------
+	
+4. getClass()-	Generally used in reflections
+		Reflection API ?		
+		The Reflection API in Java allows you to inspect and manipulate classes, interfaces, fields, methods, and other elements of a Java program dynamically, at runtime.
+		
+		Reflection is useful for building generic libraries or frameworks where the types and methods are not known at compile time. It is commonly used in:
+
+           * Dependency injection frameworks (e.g., Spring): Reflection helps in instantiating and wiring objects dynamically.
+           * Object-relational mapping (ORM) frameworks (e.g., Hibernate): Reflection is used to map objects to database tables.
+           * Serialization frameworks: Reflection is used for reading and writing object states dynamically.
+
+
+		import java.lang.reflect.*;
+		
+		public class ReflectionExample {
+			public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException, NoSuchMethodException, InvocationTargetException, InstantiationException {
+				// Get the class object
+				Class<?> myClass = MyClass.class;
+
+				// Get class name
+				System.out.println("Class Name: " + myClass.getName());
+
+				// Get class modifiers
+				int modifiers = myClass.getModifiers();
+				System.out.println("Modifiers: " + Modifier.toString(modifiers));
+
+				// Get declared fields and their names
+				Field[] fields = myClass.getDeclaredFields();
+				System.out.println("Declared Fields:");
+				for (Field field : fields) {
+					System.out.println("  " + field.getName());
+				}
+
+				// Create an instance using a constructor
+				Constructor<?> constructor = myClass.getDeclaredConstructor();
+				Object instance = constructor.newInstance();
+				System.out.println("New instance created using constructor");
+
+				// Invoke a method dynamically
+				Method method = myClass.getDeclaredMethod("exampleMethod");
+				method.invoke(instance);
+			}
+		}
+
+		class MyClass {
+			private int myField;
+
+			public MyClass() {
+				this.myField = 42;
+			}
+
+			public void exampleMethod() {
+				System.out.println("Executing exampleMethod");
+			}
+		}
+
+	
+5. wait(), notify(), notifyAll()
+	Threads Communication
+
+6. clone 
+	protected native Object clone() throws CloneNotSupportedException;
+	
+7. finalize() - Deprecated
+	Will be called by Garbage collector just before destroying the Object
+	Performs Cleanup activity
+	
+	garbage Collector :
+
+	Both are static
+		1. System.gc()     -  gc() --> Runtime.getRuntime().gc()
+		2. Runtime.getRuntime().gc() method
+	
+	*** Internal Working of Garbage Collector ?
+	
+	The garbage collector identifies objects that are no longer reachable by the program. 
+	An object is considered unreachable if there are no references to it or if the references are cyclic and not reachable from any root.	
+	The garbage collector performs a mark-and-sweep algorithm. 
+	It starts by marking all reachable objects from the root of the object graph. The roots include local variables, static variables, and active threads.
+	After marking, the garbage collector sweeps through the heap and removes the unmarked (unreachable) objects. 
+	This process effectively reclaims the memory occupied by those objects.
+
+
+===================================================================================================================================
+
+Oops Concept :
+
+	1. Encapsulation - Binding of dataMembers & methods 					 - eg : Class
+	2. Inheritance / Is-a Relationship - Parent Class, Child Class 			 - using extends
+	3. Polymorphism	- MethodName Same (Method Overloading, MethodOverriding) - eg : add(int a)      add(int a, int b)
+	4. Abstraction 	- Showing Essential things like Method Declaration and Hiding Implementation 	 - using abstract, interface keywords
+		
+
+	Coupling : Degree to which How one class depends on Other Class - Loose Coupling
+	
+	Cohesion : Library - Categorised Policy APIs in one class.. Customer API in other class --> Maintaining Cohesion - High Cohesion - Design a Class Properly
+	           It defines how one class related to other class.
+
+	Association : How objects communicate with each other 
+					one-to-one
+					one-to-many
+					many-to-one
+					many-to-many
+	
+					Aggregation (Has-a Relationship) - Weak Association - Loose Coupling - One Object Exists withOut other Object - Car and Driver
+							
+							class College {   
+								
+								public String name;   
+								public String address;   
+								
+								College(String name, String address)   
+								{   
+									this.name = name;   
+									this.address = address;   
+								}   
+							}   
+
+					Composition - Strong Association - Strong Coupling - Car and Engine
+								
+								class University {   
+									
+									private final List<College> colleges;
+									
+									University(List<College> colleges)  
+									{  
+										this.colleges = colleges;  
+									}   				
+								}
+
+
+Inheritance :
+	1. Single      	: 1 Parent - 1 Child
+	2. MultiLevel	: 1 GrandParent - 1 Parent - 1 Child
+	3. Hierarchical : 1 Parent - 2 Childs..
+	4. multiple 	: 2 Parent - 1 Child ------> Not possible in Java
+	5. hybrid		: Hierarchical + Single
+
+Encapsulation : Advantages
+	1. Using Getters & Setters -> Make Class Read Access / Write Access
+	2. Condition can be set like Age > 18 while saving date using setters
+	3. Using Private data members -> Other Class can't access the data
+
+Polymorphism :
+	Ability of an Object to take Many Forms.
+	Every object extends Object Class by default. All java objects are Polymorphic
+	 
+	Method Overloading / Static Polymorphism : Compile Time Polymorphism - within Class
+		1. Constructor Overloading	-  constr()		constr(int rollNo, String name) --  Parameters differs 
+		2. Operator Overloading 	- 	+ ()                                      
+		3. Method Overloading		-  add(int a)      add(int a, int b)            --  Parameters differs
+	
+	Method Overriding / Dynamic Polymorphism : Run Time Polymorphism  -  Min 2 Classes
+		1. Method Overriding 		- Inheritance - extends - Parent Class, Child Class -- Method will be Overrided
+		* Atleast 2 Classes will be used
+		* Parameters, Return Type   will not differ -> Method Signature same -- ***AccessModifer can change*** 
+		
+ *** RunTime Polymorphism can't be achieved with Data members => Reference Object datamembers will be called. ***
+ 
+	P
+		a = 20
+		m1 - parent
+	
+	C
+		a = 40
+		m1 - child
+	
+	P p = new C();
+	p.a  -> 20
+	p.m1 -> child
+
+
+* Covariant ReturnType : 
+			Child Class ReturnType can be used after JAVA 5
+			Eg : Parent method returnType : Object
+				 CAN USE Child method returnType  : String  (String is a Child Class to Object Class)
+				 
+				 Object b = "abc";
+				 object can be replaced with String
+				 String b = "abc";
+===================================================================================================================================
+
+Abstract Class - Abstract methods
+				 Atleast one abstract method in a Class => Should define class as Abstract
+				 All methods in Abstract Class by default is Public
+
+Need to define all abstract methods in an Implemented Class....***
+
+Interface   - 100% Abstraction - No Implementation
+			- Can see MethodName Signature only
+
+
+		Class --------> extends -----> Class
+		Class --------> implements --> Interface, Interface..
+		Interface ----> extends -----> Interface, Interface..
+
+
+Diamond Problem - Multiple Inheritance is not possible
+
+	C1 extends P1, P2 - Accesibility of m1()
+	
+		P1 - m1()  - Implementation1
+		P2 - m1()  - Implementation2
+
+	
+	C1 impements P1, P2 (Interfaces)
+		C1 - implements here only
+	
+
+===================================================================================================================================
+
+Class      A (display)   B (display)
+	                AB
+
+
+Interface  A (display)   B (display)
+	                AB
+	
+===================================================================================================================================
+
+Eg: 
+	Calculator - abstract class
+	Calci      - interface
+
+
+Question : Upcasting - Inheritance Concept :  Refers to MethodOverriding (Will not consider any DataMembers to Overload)
+
+			class P {
+				int a = 20;
+				
+				void show() {
+					System.out.println("Parent Purpose..");
+				}
+			}
+
+
+			class C extends P {
+				int a = 40;
+				
+				void show() {
+					System.out.println("Child Purpose..");
+				} 
+			}
+			
+			P p = new C();
+			p.a; 	 	// 20				--- DataMembers - Considers  REFERNCE OBJECT - ParentClass Variable
+			p.show();	// Child Purpose..	--- Methods     - Considers INITIALISED OBJECT- ChildClass Method
+			
+
+===================================================================================================================================
+
+Interface : 
+ Default : 1. fields  : public static final
+ 		   2. methods : public abstract
+
+===================================================================================================================================
+
+Serialization, DeSerialization, Externalization
+
+Serialization : Conversion of Java Objects into Byte Streams.
+				To transfer Java Object Over Network -> Need to Convert Network understandable ByteStream and save into Database/file/Memory
+				ObjectOuputStream : writeObject()
+				
+DeSerialization :  Conversion of Byte Streams into Java Objects.
+				   ObjectInputStream : readObject()
+
+Serializable(I) : It is a Marker Interface.
+				  java.io.Serializable
+				  
+	* Marker Interface / Tag Interface : 	Interface Without  Methods / Attributes and marked by JVM
+											JVM provides special privileges to Marker Interface.
+											It indicates a signal or command to the JVM. It delivers the run-time type information about an object
+
+
+	Preferable Default serialVersionUID (Unique IDentifier) -> To verify loaded class and serialized object are compatible
+
+	All fields are serializable -> To make any field not serializable -> It must be **Transient**.
+	** Static fields are not serializable (Static indicates it is not Object Level...).
+	
+------------------------
+
+Externalization : 
+	In a class, there are 100 attributes -> I need to serialize only one attribute => Need to add transient before 99 attributes ?
+	How to Overcome?
+
+	Externalization is Customized Serialization. Which field to be serialized
+	
+	Externalizable(I) :
+		 writeExternal(ObjectOutput out)
+		 readExternal(ObjectInput in)
+	
+	     Requires no-arg constructor only
+
+===================================================================================================================================
+
+Keywords :
+	strictfp : 	A modifier that stands for strict floating-point, ensuring the same result on every platform
+				The strictfp keyword was introduced into Java with the Java virtual machine (JVM) version 1.2 and 
+				Its functionality was removed in JVM version 17
+
+	assert 	:	Expression to check -> returns boolean 
+				assert value >= 18: "Not valid";  
+				Throw Error if condition is not satisfied. Test Assumptions
+
+	native 	: 	The methods which are implemented in C, C++ are called native methods or foreign methods.
+				To implement in platform-dependent code
+				public native String intern();				String.class
+				public final native Class<?> getClass();	Object.class
+	
+	volatile : 	field only
+				(non Synchronised) The thread cannot be blocked for waiting in case of volatile.
+				It guarantees that value of the volatile variable will always be read from the main memory, not from the local thread cache.
+			 
+	The volatile modifier is used to let the JVM know that a thread accessing the variable must always merge its own private copy of the variable with the master copy in the memory.			 
+				Accessing a volatile variable synchronizes all the cached copied of the variables in the main memory.
+			 
+	atomic :	Similar to Volatile keyword. Atomic keyword Used to store Arithmetic Operations results. Performance better than Volatile keyword.
+	AtomicInteger
+	
+	synchronized : 	Synchronized keyword modifies code in blocks / methods.
+					Threads can be blocked for waiting in case of synchronized.
+					Synchronized methods degrade the thread performance.
+
+	tranisent :	 	At the time of serialization, if we don’t want to save value of a particular variable in a file, then we use transient keyword. 
+					When JVM comes across transient keyword, it ignores original value of the variable and save default value of that variable data type.
+				
+					To mark the member variable not to be serialized when it is persisted to streams of bytes. 
+
+===========================================END OF BASICS============================================================================
+
+=========================================== EXCEPTION HANDLING======================================================================
+
+Exception Handling :-
+
+	To handle the runtime errors so that the normal flow of the application can be maintained.
+
+	* class java.lang.Throwable implements java.io.Serializable
+
+	try catch finally 
+	throw throws
+
+
+							Throwable
+				    Exception         Error 
+		      Unchecked  Checked
+
+
+	1. Checked Exception : Checked by Compiler : IO Exception, SQL Exception, FileNotFound Exception....
+	
+	2. Unchecked Exception : Unchecked by Compiler : RuntimeException (Arithmetic Exception,  NullPointer Exception, ClassCast Exception, IndexOutOfBoundException)
+	** IndexOutOfBoundException : 1. ArrayIndexOutOfBoundException 2. StringIndexOutOfBoundException
+
+	throw : The "throw" keyword is used to throw an exception.
+
+	throws :  The "throws" keyword is used to declare exceptions. 
+			  It specifies that there may occur an exception in the method. 
+			  It is always used with method signature.
+
+			 method with throws used for CheckedException only...
+
+
+Exception : An exception is an event that disrupts the normal flow of the program
+
+	We shouldn't keep throw in try block.. bcz it can be overided by catch throw
+
+	try
+	{
+		throw new 
+	}
+	catch(Excepiton e)
+	{
+		throw new 
+	}
+	
+** Custom Exception : extends RuntimeException 
+
+**For each try block there can be zero or more catch blocks, but only one finally block.
+** Multiple Catch Blocks -> 1st Block : ArithmeticException -> 2nd Block Exception
+
+
+** 	try - finally
+	try - catch
+	try - catch - finally
+	try - catch - ---catch--- - catch - finally
+
+Exception Propagation : RuntimeException -> Exception -> Throwable -> JVM 
+
+Error : Error is irrecoverable. Some example of errors are OutOfMemoryError, VirtualMachineError, AssertionError etc.
+
+finally : 
+	Java finally block is always executed whether an exception is handled or not.
+	finally block in Java can be used to put "cleanup" code such as closing a file, closing connection, etc.
+	The finally block will not be executed if the program exits (either by calling System.exit() or by causing a fatal error that causes the process to abort).
+
+=========================================== END OF EXCEPTION HANDLING===========================================================================
+
+======================================================Array======================================================================================
+
+Array : 
+
+	Fixed Size
+	Homogenous elements only (Same Datatype)
+	No underline DataStructures in Arrays like sorting, reversing, removing Duplicates.....
+	index start from 0
+
+	---------------------------
+	int a = 10;
+	int b = 20; 
+	int c = 30;
+	int d = 40;
+
+	int[] ar = {10, 20, 30, 40}
+	int []ar
+	int ar[]
+	---------------------------
+
+	int[] a = new int[5];
+	a[0] = 2;
+	a[1] = 9;         // element added using Assignment Operator
+	....
+	
+	int[] ar = {10, 20, 30, 40, 50}; 
+
+	* Recommended when Size is Fixed
+	
+	
+	System.out.println(ar);  // object Address - Output [I@77b52d12
+	
+	
+	// for Loop
+	for (int i=0; i<ar.length; i++)
+	{
+		System.out.println(ary[i]);
+	}
+	
+	
+	// foreach is preferable - Iterable Concept?
+	for (int v : ar)
+	{
+		System.out.println(v);
+	}
+
+------------------------------------------------------------------------------
+
+Compare for Loop - Iterator - forEach
+
+1.
+	for(int i=0; i<listOfStrings.size(); i++)
+	{
+
+	}
+	5/6 steps for every iteration
+
+----
+2.
+	while(itr.hasNext())
+	{
+		itr.next();
+	}
+	1 step for every iteration
+
+----
+3.
+	for (String s : listOfStrings)
+	{
+
+	}
+	no remove() method 
+
+Time Complexity Algorithm
+
+------------------------------------------------------------------------------
+
+NonSychronized  - Not Thread Safe - MultiThreads can act 			- Performance High -  Null acceptance               - FailFast Iterator - throws ConcurrentModificationException
+
+Sychronized     -	Thread Safe   - SingleThread can act at a time  - Performance Low  -  Null Values will not allowed  - FailSafe Iterator - doesn't throws Con-Mod-Exception
+
+===================================================================================================================================
+
+String : name.length()
+
+Array  : 1-d : arr.length
+		 multi-d : arr.length()
+
+ArrayList : arr.size()
+
+===================================================================================================================================
+
+Generics:
+
+	ArrayList al = new ArrayList();                       // Without Generic
+
+	ArrayList<String> al = new ArrayList<String>();
+	ArrayList<Integer> al = new ArrayList<Integer>();
+
+	ArrayList<Student> al = new ArrayList<Student>();
+
+
+	Type Parameters in Java Generics:
+	T, U – Type
+	E – Element
+	K – Key
+	N – Number
+	V – Value
+
+
+	Type of Java Generics:
+	1. Generic Classes : After ClassName<T>										-- Constructor  - Parameters
+	2. Generic Method  : <T> Before Method Signature()						   ---- Method Call  -- Parameters
+
+
+public class Test1<T> {	
+	T obj;
+	public Test1(T obj) {
+		super();
+		this.obj = obj;
+	}
+}
+
+public class Test3 {	
+	<E> void genericDisplay(E element){
+		System.out.println(element.getClass().getName() + " : " + element);
+	}
+}
+	
+=======================================================CollectionFramework================================================================================
+
+
+Collection : Not applicable for Primitive DataTypes (int..)  -  Applicable for WrapperClasses (Integer....)
+			
+Collection Framework ::: All Classes and Interfaces - 9 key Interfaces (Includes Map) - java.util.*
+
+
+										Collection(I) - java.util.*
+															
+			List(I)                     Set(I)                         Queue(I)                                     Map(I)
+    ArrayList LinkedList   HashSet LinkedHashSet SortedSet(I)        PriorityQueue                          HashMap  LinkedHashMap SortedMap(I)
+												 NavigableSet(I)     BlockingQueue                                                 NavigableMap(I)
+													TreeSet                                                                           TreeMap
+
+
+List(I), Set(I), SS(I), NS(I), Queue(I).... are Child Interfaces of Collection(I)
+
+
+9 key Interfaces
+
+* 1. Collection(I) -   Group of Individual Objects as a Single Entity - (Map is not Included)
+
+Collection<E> extends Iterable<E> --> Interable(I)
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+* 2. List(I) 	   - 	** Insertion Order Preserved **
+						
+						Duplicates allowed
+						Variable Size, Accomodate different Type Objects
+						1. ArrayList ....
+						2. LinkedList ...
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+* 3. Set(I) 	- - 	** Duplicates not allowed **
+						Insertion Order not Preserved
+						
+						1. HashSet ......
+						2. LinkedHashSet
+
+  4. SortedSet(I)    - 	Insertion into Sorting Order
+  5. NavigableSet(I)
+						1. TreeSet - Homogeneous Objects allowed for Comparison
+						
+!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+* 6. Queue(I)
+						1. Priority Queue
+						2. Blocking Queue
+
+***************************
+
+Map is not a part of Collection(I)
+
+* 7. Map(I) 	- -  	** Duplicates Keys not allowed, but Duplicates Values allowed **
+						Insertion Order not Preserved
+						KeyValue Pair
+						
+						1. HashMap
+						2. LinkedHashMap
+						3. ConcurrentHashMap
+						4. IdentityHashMap
+						5. WeakHashMap
+						6. MultivaluedMap
+
+  8. SortedMap(I)    - 	Insertion into Sorting Order
+  9. NavigableMap(I)
+						1. TreeMap - Homogeneous Objects allowed for Comparison
+
+------------------------------------------------------------
+
+Cursors :
+
+1. Enumerator : Applicable Only for Vector. 
+				no remove() method
+			
+				.hasMoreElements()
+				.hasNextElement()
+			
+2. Iterator: Applicable for Collection Objects. 
+			 remove() method 
+
+			Forward Directional Cursor
+
+			Interator itr = c.iterator();
+			itr.hasNext()
+			itr.next()
+			itr.remove()
+
+3. ListIterator: Bidirectional Cursor
+
+			ListIterator ltr = c.listIterator();
+			itr.hasNext()
+			itr.next()
+			itr.hasPrevious()
+			itr.previous()
+			
+			itr.remove()
+				
+4. Spliterator : Java8
+			  An interface that allows for efficient parallel iteration of elements in a collection. 
+			  Extends the Iterator interface
+			  use with Stream 
+
+			// Obtain a Stream to the array list (5 elements).
+			Stream<Integer> str = al.stream();
+
+			// getting Spliterator object on al
+			Spliterator<Integer> splitr1 = str.spliterator();  (may get 2 elements)
+			
+			// trySplit() method
+			Spliterator<Integer> splitr2 = splitr1.trySplit(); (may get 3 elements)
+
+
+------------------------------------------------------------------------------
+
+List<Integer> a = new ArrayList<>(List.of(12, 45, 56, 67));  // While removing ArraySize is not Fixed, It will reduce. So use ArrayList
+List<Integer> b = List.of(67, 45, 34, 46, 67, 87);
+
+Subtract List a -  List b
+
+* using for loop :
+    List<Integer> aCopy = new ArrayList<>(a);  // Need to copy -> Otherwise we get ConcurrentModificationException
+											   // No remove method in for loop -> Better to go to Iterator
+
+        for (Integer i : aCopy) {
+            if (b.contains(i)) {
+                a.remove(i);
+            }
+        }
+
+* Can we use Java Stream - map  ---- for above forloop : No
+	aCopy.stream().filter(i -> b.contains(i)).map(e -> a.remove(e));  // misunderstanding in the usage of streams. 
+			// The map operation in a stream expects a function that transforms each element of the stream, and it doesn't seem suitable for removing elements from another list.
+	
+  
+ * Working : listA.stream().filter(i -> ! listB.contains(i)).collect(Collectors.toList())
+	
+* Use Iterator
+
+		Iterator iterator = a.iterator();
+        while (iterator.hasNext()){
+        	if (b.contains(iterator.next()))
+        			iterator.remove();
+        }
+        
+        System.out.println(a);		
+	
+
+* a.removeAll(b);
+
+-----------------------------------------------------------------------------
+Conversion of Collection:
+
+1. ArrayList<> l = new ArrayList<>(Collection c)   ** Convert Collection Object into ArrayList
+
+2. Hashset h = new HashSet(Collection c)
+3. TreeSet t = new TreeSet(Collection c);  
+
+------------------------------------------------------------------------------
+
+Utility Classes --- java.util.*		1. Collections   1. Arrays
+
+	1. Collections.sort(List l)
+	2. Collections.sort(List l,  Comparator c)
+	3. Collections.binarySearch(List l,  Object o)
+	4. Collections.reverse(List l)
+	5. Sychronization for Thread Safety
+		Collections.synchronizedList(l)    ** Convert to SychronizedList
+		Collections.synchronizedSet(s)     ** Convert to SychronizedSet
+		Collections.synchronizedMap(m)     ** Convert to SychronizedMap
+
+
+	1. Arrays.sort(String[] s)
+	2. Arrays.sort(String[] s,Comparator c)
+
+	3. Arrays.asList(String[] s)      // Get ListView Only, Internally it is a Array ** 
+
+------------------------------------------------------------------------------
+
+Collection(I)
+
+	.add(Object O) ** 
+	.remove(Object O)
+	.contains(Object O)
+	.isEmpty()
+	.size()
+
+	.addAll(Collection c)
+	.removeAll(Collection c)
+	
+	.clear()
+
+	1. Iterator is applicable for all Collection
+
+	2. Object[] a = c.toArray()                                 ** Convert Collection Object into ObjectArray
+
+	3. Serializable, Cloneable Interface is Applicable for all Collection Classes. 
+	(Tagged / Marker interface - No fields / No methods - Required ability will be provided by JVM)
+
+------------------------------------------------------------------------------
+
+List(I) - ** InsertionOrder is Preserved **
+			  Index based
+			  variable Size
+			  Null acceptance
+		  	  
+	.add(int index, Object O)
+	.remove(int index)
+
+	.add(Object O)   - Collection(I) methods also applicable 
+	.remove(Object O)  //not applicable
+
+	.get(int index)			   - fetch
+	.set(int index, Object O)  - replace
+	
+	.indexOf(obj)  ->   returns IndexValue
+
+
+1. ArrayList : DataStructure : Resizable Array
+
+	RandomAccessInterface.
+	Preferable for Fetching Element.
+	
+	ArrayList al = new ArrayList();
+
+	ArrayList<Student> al = new ArrayList<Student>();
+	List<Student> al 	  = new ArrayList<Student>();    	*Preferable ?? --- Upcasting
+
+	l [70,  56,  30]
+	    0    1    2  - Index
+	  
+	ArrayList l = new ArrayList();
+		l.add(1);
+		l.add(1019);
+        l.add(203);
+        l.add("Pradeep");
+		
+	output : [1, 1019,  203, Pradeep]
+
+
+	InitialSize : 10
+	New Capacity : (currentCapacity * (3/2)) +  1 ==> 16
+	
+	Reaches Max capacity -> New ArrayList is created -> and Old moved to Garbage Collector
+
+				Compare			* ArrayList :  NonSychronized - Capacity : *1.5
+								* Vector : 		Sychronized   - Capacity : *2 	- legacy - Enumerator
+
+
+
+2. LinkedList:  DataStructure : Double LinkedList
+
+	Preferable for Insertion / Deletion Element.
+	Some part of memory is used for address (Head & Tail)
+	No Capacity concept.
+		
+		
+Internal Working :
+
+------------------------------------------------------------------------------
+
+Internal Working :   **Image - Excel**
+
+Hashing :
+	Hashing is a technique used in computer science to convert any input of arbitrary length into a fixed-size output called a hash value.
+	Hashing is an efficient way of storing and retrieving data. 
+	The hash function can quickly map the input to a specific hash value, making data retrieval faster than other methods.
+	hash() function - Generates HashCode -  java.lang. package  - implementation in native
+
+		HashCode:
+			HashCode is Not address of the Object
+			For every Object, a unique No. generated by JVM
+			JVM use Hashcode for saving data into Hashing Related DataStructures (HashTable, HashMap, HashSet) - Buckets
+			Searching will become easy with Hashing
+			HashCode generates on basis of Address using some Hashing Algorithm
+			
+
+HashTable : Removed in Java8
+			Entry (Key, Value - pairs)
+			
+			Buckets - initial capacity - default size (11), threshold, size
+			key%BucketSize - Collecting from Top of the Bucket
+
+			synchronized. threadsafe.  - Will not allow Null Values
+
+HashMap:  - Underline Datastructure - HashTable
+			Not Synchronized. Not threadsafe.
+			
+			Implemented as an array of linked lists, where each linked list represents a bucket that stores key-value pairs with the same hash code.
+			
+			HashMap : HashCollision?
+			
+ConcurrentHashMap : Java8
+			Now used as Replacement of HashTable. synchronized - threadsafe. 
+			Implemented as an array of segments, where each segment acts as a hash table that stores key-value pairs.
+			Designed to allow multiple threads to concurrently access and modify its contents without the need for external synchronization and it is Thread Safe.
+			Achieves this by dividing its contents into multiple segments, each of which can be accessed and modified independently by multiple threads.
+			Uses lock-free  and lock stripping algorithms.
+
+HashSet : Underline Datastructure - HashTable - key
+
+---------------------------------------------------------
+
+Set(I) - ** Duplicate Not Allowed **
+
+1. HashSet :  	Underline Datastructure - HashTable
+				Null acceptance
+				Hashset h = new HashSet();
+				Default capacity : 16
+				Load Factor / Fill ratio : 0.75 - 75% of HashSet on Filling, it creates a NewHashSet Object
+				
+				s.o.p(h.add("A"));  // Returns Boolean : True 
+				s.o.p(h.add("A"));  // False  -- Duplicate
+				
+
+2. LinkedHashSet :  Underline Datastructure - 		LinkedList + HashSet (InsertionOrder is Preserved +  Duplicate Not Allowed)
+	
+3. TreeSet : 		Underline Datastructure - Red-Black tree - BalancedTree
+
+				A Red-Black tree is a self-balancing binary search tree where each node has an extra bit to represent its color (either red or black). 
+				The tree is constructed and balanced in such a way that the longest path from the root to any leaf is no more than twice as long as the shortest path. 
+				This guarantees a logarithmic time complexity O(log n) on average, where n is the number of elements in the TreeSet for operations such as search, insertion, and deletion in efficient way.
+
+				HomogeneousElements only 			- if not, we get Classcast Exception.
+
+				TreeSet t = new TreeSet();                  // Default Natural Sorting Order - Comparable(I) - AscendingOrder
+				TreeSet t = new TreeSet(Comparator c);      // Customized Sorting Order - Comparator(I)
+
+					  // Comparable(I) -- compareTo(T o) - DNSO - obj1.compareTo(obj2) - able - Ability by JVM
+					  // ComparaTor(I) -- compare(T o1, T o2) - CusTomized
+
+---------------------------------------------------------
+
+ComparAble(I) :      - Abilility for JVM to do.          **Image - Excel**
+	
+	java.lang.* package
+
+	
+	Default Natural Sorting Order - AscenDing Order - Abilility for JVM to do.
+	
+	1 method : compareTo()
+	
+	In General...-3 -2 -1 0 +1 +2 +3....
+	
+	newObject.compareTo(oldObject) method.
+	
+	returns -ve -> if newObject has to come before oldObject
+	returns +ve -> if newObject has to come after oldObject
+	returns 0	-> if newObject = oldObject
+
+	Problem : Sort in AscenDing Order - K, Y, A, Z, A, X
+	
+	TreeSet t = new TreeSet();
+	t.add(K) -> First element added Directly
+	t.add(Y) -> Y.compareTo(K) -> Y has to come after K -> returns +ve -> RightSide
+	t.add(A) -> A.compareTo(K) -> A has to come before K-> returns -ve -> LeftSide
+	t.add(Z) -> Z.compareTo(K) -> Z has to come after K -> returns +ve -> RightSide
+				Z.compareTo(Y) -> Z has to come after Y -> returns +ve -> RightSide
+				
+	t.add(A) -> A.compareTo(K) -> A has to come before K-> returns -ve -> LeftSide
+				A.compareTo(A) -> A equals A  -> returns 0
+	
+	t.add(X) -> X.compareTo(K) -> X has to come after K -> returns +ve -> RightSide
+				X.compareTo(Y) -> X has to come before Y-> returns -ve -> LeftSide
+				
+				
+			K
+			
+	A				Y
+				X		Z
+
+
+Hint:   AsCII code : 
+		A-Z : 65-90
+		a-z : 97-122			
+		
+---------------------------------------------------------
+
+ComparaTor(I) :
+
+	java.util.* package
+	
+	Customized Sorting Order
+	
+	2 methods : compare() equals()
+	
+	compare(newObject, oldObject)
+	
+	returns -ve -> if newObject has to come before oldObject
+	returns +ve -> if newObject has to come after oldObject
+	returns 0	-> if newObject = oldObject
+	
+
+	Problem : Sort in Descending Order - 10, 0, 15, 5, 20, 20
+
+	class MyComparator implements Comparator
+	{
+		public int compare(nO, oO)
+		{
+			Integer nOI = (Integer) nO;
+			Integer oOI = (Integer) oO;
+			
+			if(nOI < oOI)
+				return +1;
+			else if(nOI > oOI)
+				return -1;
+			else
+				return 0;
+		}
+	}
+	
+	
+	TreeSet t = new TreeSet(new MyComparator());
+	t.add(10);
+	...
+	
+	// 20, 15, 10, 5, 0
+
+---------------------------------------------------------
+
+Q1: Sort in Increasing length Order. If 2 Objects have same length, then consider Alphabetical Order
+
+	t.add(new StringBuffer("A"))
+	t.add(new StringBuffer("A"))
+	
+	t.add("A")
+	t.add("A")
+	
+	t.add(new String("A"))
+	t.add(new String("A"))
+	
+	t.add("a")
+	
+	t.add(new StringBuffer("ABCD"))
+	t.add(new StringBuffer("AA"))
+	
+	t.add("BBB")
+	t.add("ABCD")
+	t.add("YYY")
+	
+
+Hint : String implements ComparableInterface, equals() method Overrided
+	   StringBuffer implements ComparableInterface, but equals() method not Overrided
+	   DNSO - Condition - Homogeneous and Comparable
+
+
+Q2: 2.1 Sorting based on Id
+	2.2 Sorting based on Name
+
+	Employee{
+		id;
+		name;
+		salary
+	}
+
+	Employee e1 = new Employee(101, "Kasi", 30000);
+	...5 Employee Objects.
+	
+---------------------------------------------------------
+
+Map(I) : 
+	Not Child Interface of Collection
+	Key Value Pair - called as Entry
+	Collection of Entry Objects is called Map
+
+	m.put(key, value)	**
+	m.remove(key)
+	m.get(key) 			** Returns Corresponding Value
+	m.contains(key)
+	m.isEmpty()
+	m.size()
+	m.containsValue(value)
+
+		* keys are unique  - similar to set
+		* values can any thing - can be duplicate - similar to collection
+		* entry will also be unique - similar to set
+
+	1. Set         keySet()
+	2. Collection  values()
+	3. Set         entrySet()
+
+
+	interface Map<K, V>
+	{
+		interface Entry<K, V>
+		{
+			e.getKey()
+			e.getValue()
+			e.setValue(o)           * Applied on entry Objects
+		}
+	}
+
+1. HashMap : Underline Datastructure - HashTable
+			 Search operation
+			 HashMap h = new HashMap();
+			 
+			 output: {101=kasi, 102=Pradeep, 103=Satya, 104=Ram}
+			 
+		Program :
+				HashMap<Integer, String> m = new HashMap<Integer, String>();   
+		
+					m.put(101, "kasi");
+					m.put(102, "Pradeep");
+					m.put(103, "Satya");
+					m.put(104, "Ram");
+				
+				System.out.println(m);        // {101=kasi, 102=Pradeep, 103=Satya, 104=Ram}
+		
+				Set<Integer> ss  = m.keySet();  
+				System.out.println(ss);      // [101, 102, 103, 104]
+				
+				Collection<String> c = m.values();
+				System.out.println(c);       // [kasi, Pradeep, Satya, Ram]
+				
+				Set<?> es  =  m.entrySet();
+				System.out.println(es);      // [101=kasi, 102=Pradeep, 103=Satya, 104=Ram]
+				
+				
+				// using forEach Loop
+				for(Entry<Integer, String> entry : m.entrySet())
+				{
+					System.out.println(entry.getKey() +" ------ "+entry.getValue() );
+				}
+			 
+
+2. LinkedHashMap :  Underline Datastructure - LinkedList + Map (Insertion Order preserved + Duplicates Keys not allowed, but Duplicates Values allowed)
+
+3. ConcurrentHashMap : Java8 - Replacement to HashTable -  Array Of Segments (Each Segment acts as a HashTable) - TheadSafe and Synchronized. 
+
+4. IdentityHashMap :
+			For HashMap -> Keys verfied on .equals()  (Content Comparison only)
+			For IdentityHashMap -> keys verfied on == (Address Comparison)
+		
+5. WeakHashMap : 
+			For HashMap -> 		  HashMap dominates GarbageCollector
+			For WeakHashMap ->    WeakHashMap dominated by GarbageCollector 
+								
+6. TreeMap : Underline Datastructure - Red-Black tree - BalancedTree
+			 TreeMap t = new TreeMap();
+			 TreeMap t = new TreeMap(Comparator c);
+
+7. MultiValuedMap : (Kind of Utility) 
+		Each key having multiple values
+		{"color" : [red, blue],  "food" : [biryani, dal, pav]}
+
+-------------------
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+
+public class MultiValueMapExample {
+
+    public static void main(String[] args) {
+        // Create a MultiValueMap to hold multiple values for a key
+        MultiValueMap<String, String> multiValueMap = new LinkedMultiValueMap<>();
+
+        // Add multiple values for the same key
+        multiValueMap.add("fruit", "Apple");
+        multiValueMap.add("fruit", "Banana");
+        multiValueMap.add("fruit", "Cherry");
+        multiValueMap.add("vegetable", "Carrot");
+        multiValueMap.add("vegetable", "Broccoli");
+
+        // Print the MultiValueMap
+        System.out.println("MultiValueMap contents: " + multiValueMap);
+
+        // Access the values associated with a specific key
+        System.out.println("Values for 'fruit': " + multiValueMap.get("fruit"));
+        System.out.println("Values for 'vegetable': " + multiValueMap.get("vegetable"));
+    }
+}
+
+Output:
+MultiValueMap contents: {fruit=[Apple, Banana, Cherry], vegetable=[Carrot, Broccoli]}
+Values for 'fruit': [Apple, Banana, Cherry]
+Values for 'vegetable': [Carrot, Broccoli]
+
+
+<dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-collections4</artifactId>
+    <version>4.4</version>  <!-- Use the latest version -->
+</dependency>
+
+-------------------
+
+Question :   **Image - Excel**
+		HashMap mp = new HashMap();
+		String s = "kasi";
+
+		mp.put(s, "val1");
+		mp.put("kasi", "val2");
+		mp.put(new String("kasi"), "val3");
+
+		mp.put(s, "val4");
+		mp.put("kasi", "val5");
+		mp.put(new String("kasi"), "val6");
+		
+		System.out.println(mp);   // {kasi=val6}
+
+---------------------------------------------------------
+
+NavigableMap (I) / NavigableSet (I):
+
+		12:15   10:25 10:30   11:20
+		
+		first() -> 10:25
+		last()  -> 12:15
+		
+		headset(2) -> 10:25 10:30
+		tailset()
+		
+		ceiling >=
+		higher
+		
+		floor
+		lower
+		
+---------------------------------------------------------
+
+Queue (I) :
+
+	1. Producer-Consumer problem
+
+		Producer-Consumer uses Infinite While Loop to Put the data in the Queue(Producer) // to take the data from the Queue (Consumer)
+		
+		Queue - Buffer is Full  - Still Producer trys to put() the data  - Creates the Problem
+		Queue - Buffer is Empty - Still Consumer trys to take() the data - Creates the Problem
+		
+		Using Blocking Queue, we can overcome this Problem.
+		Block the Queue for Producer while putting the data when Queue Buffer is Full
+		Block the Queue for Consumer while taking the data when Queue Buffer is Empty
+		
+		Size of the Queue is Fixed
+
+=========================================JAVA 8 Features==========================================================================================
+
+JAVA 8 Features:
+
+1. FunctionalInterface
+2. Lambda Expression
+2. Predefined FunctionalInterface - Predicate, Function..
+6. Method reference, Constructor Reference ::
+4. Stream API :     ......reduce, flatMap....
+5. Default, Static Methods
+7. Date and Time API
+8. Optional Class
+10. CompletableFuture API
+11. HashTable Removed. ConcurrentHashMap Added
+12. Base64 Encode Decode
+13. Spliterator - in stream api
+14. Nashorn JavaScript Engine......
+
+=================================================================
+
+1. FunctionalInterface : An Interface contains only one Abstract Method (SAM - Single Abstract Method) is called FunctionalInterface
+					 	 & Can consists any No. of Default/ Static methods.
+					  
+	@FunctionalInterface Annotation is Optional
+
+	1. Runnable  		- run()
+	2. Comparable		- compareTo()
+	3. Comparator		- compare()
+	4. ActionListener	- actionPerformed()
+	5. Callable			- call()		- Similar to Runnable Interface. (Runnable doesn't return anything, but Callable returns)
+
+
+** Lambda Expressions are used in MultiThreading
+	Runnable - is a FunctionalInterface. Consists of run() method only. Go with Lambda 
+
+** Lambda Expressions are used in Collections
+   Comparator 	int compare(o1, o2)
+
+   Doubt : Comparable - compareTo()  equals()..?
+
+--------------------------------------------------------
+			@FunctionalInterface
+			public interface Runnable {
+				public abstract void run();
+			}
+------------------
+			@FunctionalInterface
+			public interface Comparator<T> {
+			   
+				int compare(T o1, T o2);
+
+				boolean equals(Object obj);
+
+				default Comparator<T> reversed() {
+					return Collections.reverseOrder(this);
+				}
+			}
+------------------
+			@FunctionalInterface
+			public interface Function<T, R> {
+
+				R apply(T t);
+
+				default <V> Function<V, R> compose(Function<? super V, ? extends T> before) {
+					Objects.requireNonNull(before);
+					return (V v) -> apply(before.apply(v));
+				}
+
+				static <T> Function<T, T> identity() {
+					return t -> t;
+				}
+			}
+---------------------------------------------------------
+
+2. Lambda Expression : ->
+
+	Functional Programming started, Concise Code, 
+	
+	Anonymous Function :	No function Name, No return Type, No Access Modifier
+	Lambda Expression is applicable for FunctionalInterface only.
+	
+	using Arrow -> token - functional implementation
+	
+	
+	interface A
+	{
+		public void show()
+		
+		// public void play() ----> one method
+	}
+	
+	
+	////////////\\\\\\\\\
+				class AA implements A
+				{
+					public void show()
+					{
+						s.o.p("Movie show");
+					}
+				}
+	////////////\\\\\\\\\
+	
+				class AAA 
+				{
+					p s v main()
+					{
+						A a = new AA();
+						a.show();
+					}
+				}
+	////////////\\\\\\\\\
+	
+				class AAA 
+				{
+					p s v main()
+					{
+						A a = new A()
+									{
+										public void show()
+										{
+											s.o.p("Movie show");
+										}		
+									}
+					}
+				}
+	////////////\\\\\\\\\
+	
+	class AAA
+	{
+		A a = ()-> {
+				sop("Movie Show")
+			 }
+	}
+	
+=================================================================
+
+Anonymous Inner Class Vs Lambda Expression  :
+
+	Anonymous Inner Class : Class Not having name
+
+	Thread t = new Thread();
+
+	* Anonymous Inner Class extends Thread Class
+		Thread t = new Thread(){
+				........
+				........
+		};
+
+	* Extending Runnable Interface ...Creating Child Class..  i.e., Implementing Class for Runnable Interface
+		Runnable r = new Runnable(){
+			.....run().. Go for Lambda...
+			........
+		};
+
+	Anonymous Inner Class where Implements FunctionalInterface -> Can replace with Lambda Expression
+
+=================================================================
+
+3. Predefined FunctionalInterface - Predicate, Function, Supplier, Consumer
+
+java.util.function package
+---------------------------
+
+		Single Argument Predefined Functional Interfaces
+		
+		Predicate
+		Function
+		Consumer
+		
+		Supplier
+		
+		---------------------
+		
+		Two Argument Predefined Functional Interfaces
+		
+		BiPredicate
+		BiFunction
+		BiConsumer
+		
+		BiSupplier - Doesnt Exist. Not possible to return 2 responses
+		---------------------
+		
+		Primitive Predefined Functional Interfaces
+		
+		IntPredicate
+		IntFunction
+		IntConsumer
+		
+		IntSupplier
+---------------------------
+
+
+i. Predicate(I) : Return Type Boolean
+	Conditional Check
+	
+	interface Predicate<T>
+	{
+		boolean test (T t);
+	}
+	
+
+	Predicate Joining
+
+	Predicate p1
+	Predicate p2
+
+	p1.and(p2) - Short Circuiting AND - if One false => Whole Condition False - Won't Check Next Conditions
+	p1.or(p2)  - Short Circuiting OR -  if One true  => Whole Condition True  - Won't Check Next Conditions
+	p1.negate()
+
+---------------------------
+
+
+ii. Function(I)  : Return Type R
+
+	interface Function<T, R>
+	{
+		R apply (T t);
+	}
+
+	Performing some operation on Input(T) and returning Result(R)
+
+
+	Function Chaining:
+
+	Function f1
+	Function f2
+
+	f1.andThen(f2).apply(i)  // First f1 and the result followed by f2
+
+	f1.compose(f2).apply(i)  // First f2 and the result followed by f1
+
+	In General
+	f1.andThen(f2).andThen(f3).apply(i)  // First f1 and then f2  and then f3  will be applied
+
+---------------------------
+
+iii. Consumer(I) : Return Type void : Won't return anything i.e., input consuming
+
+	interface Consumer<T>
+	{
+		void accept(T t);
+	}
+
+	Just for Printing Purpose only
+
+	c1.andThen(c2).andThen(c3).accept(t)
+	
+	
+	listObjectName.forEach(i -> { 
+									sop(i)
+								})
+
+
+---------------------------
+
+iv. Supplier(I) : Return something without input i.e., Output Suppling 
+
+	interface Supplier<R>
+	{
+		R get();
+	}
+
+---------------------------
+
+Two Arguments
+
+	BiPredicate(I) :
+
+		interface BiPredicate<T, U>
+		{
+			 boolean test(T t, U u);
+		}
+
+	Predicate Joining : and  or negate
+
+
+	BiFunction(I) :
+		
+		interface BiFunction<T, U, R> 
+		{
+			 R apply(T t, U u);
+		}
+		
+	Function Chaining : andThen
+
+
+	BiConsumer(I) :
+
+		interface BiConsumer<T, U> 
+		{
+			void accept(T t, U u);
+		}
+		
+	Chaining : andThen
+
+=================================================================
+
+4. * Method reference, Constructor Reference ::
+
+	Alternative to Lambda Expression. Method Reference for Code reusualibity.  :: Operator
+
+	In General, Implementation is already present, Better to Go with Method Ref
+				Otherwise Go with Lambda Expression
+
+	only Arguments Type should be same
+
+	className :: methodName
+	System.out :: println
+
+
+	* Constructor Reference :
+
+=================================================================
+
+5. Stream API : Traverse / Manipulate / Iterate the Collection Object
+	
+	Collection : Represent group of Objects as a Single Entity
+	Streams (java.util.stream.*) : Process Objects from Collection. Stream of Objects
+
+	(** I/O Streams : It is different. Stream of Binary Data **)
+
+	Stream s = c.stream(); 			c is Collection
+
+
+	Intermediate : filter(), map()
+	Terminate    : findFirst(), forEach(),  collect(Collectors.toList().. count()
+
+
+	1. Stream On Collection
+		.stream()
+		
+		.filter(predicate)  .map(function)  .findFirst()
+		
+		.sorted(Comparator) .min(Comparator) .max(Comparator)   
+		
+		.collect(Collectors.toList()) .count() .get() .toList()  .reduce()
+		
+		.ifPresent(System.out::println)
+		.forEach(Consumer c)  // For Each Element in Collection / in Stream   -> .forEach(System.out::println) 
+
+		.toArray(Object :: new)   // Collection to Array
+
+	Map Collection: 
+
+	2. Stream on Arrays
+				public static<T> Stream<T> of(T... values) {
+					return Arrays.stream(values);
+				}
+				
+	Performance is Good in Arrays (When Compared to Collections)
+				Arrays.stream(arrObject).
+
+
+	Stream Concept is Applicable - Whereever Group of Elements are Present
+								 - **Arrays, Collections, Stream**...
+
+	3.  Stream on Char
+			st.chars().mapToObj(c -> (char) c)
+			
+			String st = "pradeep";
+			st.chars() returns IntStream
+			
+			to Char
+			
+			Then use Filter.....
+
+
+Question : Difference between Map and Flatmap
+
+		Map : 		apply function for transformation
+		Flatmap : 	apply function for transformation + Flattening
+
+
+	Map : We return same no. of output values as input 	 	
+				Returns a stream consisting of the results of applying the given function to the elements of this stream.
+
+	FlatMap :   Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream 
+				produced by applying the provided mapping function to each element. 
+				Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) 
+
+					.flatMap(Collection::stream)
+					.flatMap(List::stream)
+					.flatMap(Arrays::stream)
+ 
+ 
+ class Person {
+            String name;
+            List<String> hobbies;
+
+            public Person(String name, List<String> hobbies) {
+                this.name = name;
+                this.hobbies = hobbies;
+            }
+        }
+
+        List<Person> people = Arrays.asList(
+                new Person("Alice", Arrays.asList("Reading", "Painting")),
+                new Person("Bob", Arrays.asList("Coding", "Traveling"))
+        );
+
+        List<String> allHobbies = people.stream()
+                .flatMap(person -> person.hobbies.stream())  // Flatten the hobbies of each person
+                .collect(Collectors.toList());
+
+        System.out.println("All Hobbies: " + allHobbies);
+    }
+}
+
+
+
+reduce () -> We return only one value
+
+
+
+Question : .stream()  .parallelStream() 
+		parallelStream : Parallel Processing of Collection
+
+		
+=================================================================
+
+6. Default, Static Methods
+
+Interface :  New Updates came for method() in Interface : default, static, private methods Implementation are allowed in Interface:
+
+	1. default method : Need to add new method in Interface without effecting Implemented Classes
+					 Suppose In Interface, if we add one method, Need to add that method in all Implemented Classes. Practically Which is not possible
+
+					default method can be overrided in Implemented Class
+
+
+
+	** Object Class Methods can't be implemented by Default.  
+	** Can't extend Multiple Classes
+	   Diamond Problem Can arise. if same default method name is used in 2 Interfaces.. How can be Override? super.Interface.method()
+
+
+	** default keyword : spliterator, stream... in Collection(I)
+		 default Stream<E> stream() {
+			return StreamSupport.stream(spliterator(), false);
+		}
+
+	2. static Method :
+
+			Class : Instance. For creating Object
+			Interface : Not creating Object
+
+			Static : 
+					A method is static, For method implementation we require a Class
+					static is same/sharing across all Objects. Clearly to tell Not object Specific
+
+					Can avoid creating a Class. All Static Methods implementation can be done in Interface only
+					main() is a static : So we can use inside a Interface
+
+			These static methods contain the complete definition of the function. 
+			These methods cannot be overridden or changed in the implementation class.
+			
+		
+		
+	* Only difference between in Default & static methods in Interface?
+		Default methods can be overridden in Implemented Class, while static methods can't be overridden
+		
+=================================================================
+
+7. Date and Time API
+
+	java.sql.Date  - Not preferable
+	java.util.Date - Not preferable
+	java.text.SimpleDateFormat 	- Not preferable
+
+	joda.organisation
+
+	java.time.LocalDate  yyyy-MM-dd HH:mm:ss
+
+	LocalDate.plusDays()      LocalDate.of(yyyy, MM, dd)
+	LocalTime
+	LocalDateTime
+
+	Year  java.time.Year
+	---------------------------
+
+	Conversion ::
+	
+	*** Date with String Datatype. To convert String to LocalDate, do parse 
+	LocalDate date = LocalDate.parse("dateString", DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+
+	*** LocalDate to String
+	String formattedDate = date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+	
+	---------------------------
+	Period :: When diff b/w 2 Dates in Days
+
+	Duration :: When diff b/w 2 Dates in seconds/ns
+				
+	ChronoUnit	Instant istart = Instant.now();
+				long timeTaken = ChronoUnit.NANOS.between(istart, iend); 
+	---------------------------
+
+	java.time.ZoneId
+		ZoneId
+		ZonedDateTime
+
+=================================================================
+
+8. Optional
+	To handle NullPointerException
+	
+	Optional[324]
+	
+	.isPresent
+	.isEmpty
+	
+	.get() ==> 324
+	
+	Optional.ofNullable(Value);
+
+=================================================================
+
+9. CompletableFuture API
+	
+CompletableFutureObjects CF1 using  supplyAsync().... (CF2)...
+
+allOf(CF1, CF2)
+
+	thenAccept
+	thenRun
+
+=================================================================
+
+10. Steam & Collection
+	
+	
+	1. Convert Array into Stream with Fixed Size
+	   Stream.of(T... values)
+	   
+	2. Output List ... Input Array
+	   List.of(23,  12, 56, 78, 67)  - ListSize is Fixed
+	   Arrays.asList(23,  12, 56, 78, 67)  - ListSize is Fixed - ListView only
+	   new ArrayList<>(List.of(12, 45, 56, 67)) - ListSize is Variable - can perform remove/add operations. 
+
+	3. stream.max(comparator)
+			Use Ascending. Then max, min works correctly
+	 
+	4.  Collectors.toList() (Java 8 and onwards):
+		List<String> list = stream.collect(Collectors.toList());
+		
+		toList() (Java 16 and onwards):
+		List<String> list = stream.toList();
+		
+		The toList() method is a new method added to the Stream interface in Java 16. It's a convenient and more concise alternative
+
+
+	5. Convert Array into Streams
+	**** Arrays.stream(T... values)	 - Each value in array converted into Stream
+	******Follow stream on arrays
+	
+	
+=================================================================
+
+	---MultiThreading----
+	
+LifeCycle
+
+1. MyThread t = new MyThread();          New / Born State  
+		t.start()   - Register in Thread Scheduler
+2. Ready / Runnable
+		if Thread Scheduler allocates Processor
+3. Running
+		if run() method completes.   
+						Thread.yield() goes back to Ready/ Runnable state
+4. Dead
+
+------------------------------------------------
+
+1. Defining a Thread by Extending Thread
+
+	class MyThread extends Thread
+	{
+		public void run()
+		{
+		
+			// Code inside run is called JOB OF A THREAD
+			for (int i=0; i<10; i++)
+			{
+				sop("Child Thread")
+			}
+		
+		}
+	}
+
+
+	class ThreadDemo
+	{
+		p s v main()            					// main Thread
+		{
+													// Main Thread creates a Child Thread
+			MyThread t = new MyThread();            // Thread instantization
+			
+			t.start();                             // starting of a thread // main Thread starts Child Thread
+			
+													// We have 2 threads. main and child
+			
+			for (int i=39; i<50; i++)
+			{
+				sop("Main Thread")
+			}
+			
+		}
+	}
+
+------------------------------------------------
+
+2. Defining a Thread by implementing Runnable Interface
+
+	Runnable(I) - java.lang.* - Contains run()
+
+	class MyRunnable implements Runnable
+	{
+		p v run()
+		{
+			// Code inside run is called JOB OF A THREAD
+			for (int i=0; i<10; i++)
+			{
+				sop("Child Thread")
+			}
+			
+		}
+	}
+
+	class ThreadDemo
+	{
+		p s v main()
+		{
+			MyRunnable r = new MyRunnable();
+			Thread t = new Thread(r);   r=> Target Runnable
+			t.start();
+			
+			for (int i=39; i<50; i++)
+			{
+				sop("Main Thread")
+			}
+			
+		}
+	}
+
+=================================================================
+
+How to Read a File ?
+
+	import java.io.BufferedReader;
+	import java.io.FileReader;
+	import java.io.IOException;
+
+	public class ReadFileExample {
+		public static void main(String[] args) {
+			// Specify the path of the file to be read
+			String filePath = "path/to/your/file.txt";
+
+			try (FileReader fileReader = new FileReader(filePath);
+				 BufferedReader bufferedReader = new BufferedReader(fileReader)) {
+
+				String line;
+
+				// Read each line from the file until the end of the file is reached
+				while ((line = bufferedReader.readLine()) != null) {
+					System.out.println(line);
+				}
+
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+
+Java 7: Other way :
+	import java.nio.file.Files;
+	import java.nio.file.Path;
+	import java.nio.file.Paths;
+	import java.util.List;
+	import java.io.IOException;
+
+	public class ReadFileExample {
+		public static void main(String[] args) {
+			// Specify the path of the file to be read
+			String filePath = "path/to/your/file.txt";
+
+			try {
+				// Read all lines from the file into a List of Strings
+				List<String> lines = Files.readAllLines(Paths.get(filePath));
+
+				// Process each line as needed
+				for (String line : lines) {
+					System.out.println(line);
+				}
+
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+=================================================================
+
+JDBC Steps:	 (Java DataBase Connection)
+
+1. Import Package   						(java.sql.*)
+2. Load / Register Drivers 					(com.mysql.jdbc.Driver) --> Download mysql connector jar file
+3. Establish Connection	 					(Connection Interface instantiate)
+4. Create Statement 
+											. Statement - New Queries
+											. Prepared Statement - Predefined Query
+5. Execute Query							(We get Data in Table Structure)
+6. Process Result
+7. Close Connection
+
+SQL :
+	DDL : DATA Definition Language 	- Creating Table - Changing Structure of Table - CREATE TABLE, ALTER TABLE 
+	DML	: 		Manipulation		- Modifying DATA - INSERT, UPDATE, DELETE 
+	DQL : 		Query				- Fetching DATA	 - SELECT
+
+DAO : Data Access Object - DAO class to be created in Java while Fetching Data from Database.
+
+===================================================================================================================================
+
+How to Add Jar file externally in Eclipse ?
+
+	Download mysql-connector-java-8.0.28 from https://mvnrepository.com/
+	Right Click on Project - Build Path - Configure Build Path - Libraries - Module Path - Add External Jar - Browse "mysql-connector-java-8.0.28"
+
+	We will get in References Libraries in Our Project.
+
+===================================================================================================================================
+
+MAVEN Project - by Apache - pom.xml - ProjectObjectModel
+
+	Create Maven Project - Gives Project Structure and Automatically download libraries
+
+	ArchType : 
+		 webApp - war file (webARCHIVE)- webApplication - Add Server - Apache Tomcat Server
+		 quickstart - jar file (javaARCHIVE) - javaApplication
+
+	GroupId: com.tcs. 
+	ArtifactId: demo
+	Package : GroupId + ArtifactId
+
+	For Deployment, we give war/ jar file -> consists of source Code & jar dependencies too. We can see if Unzipped
+	Target Folder - After Run, We get war/ jar file
+
+
+	. pom.xml (dependencies, war/jar file, pluggin)
+
+
+	How to Add Jar files
+	Copy content of mysql-connector-java-8.0.28 from https://mvnrepository.com/
+
+	.m2 repository
+
+
+Question : Maven Life Cycle ?
+Clean
+Install.....
+Build..
+
+===================================================================================================================================
+
+ShortCuts:
+
+Ctrl + L  --> Particular line in a Class
+Ctrl + O  --> Outline - All methods Name in a Class
+
+Ctrl + Shift + O -> Omit Imports - Reorder
+		  
+* debug - linebyline - breakPoint
+
+Ctrl + Shift + C -> Comment
+
+Ctrl + F / I -> Indentation
+		  
+===================================================================================================================================
+
+Java 17 Features :
+
+1. sealed class - 
+
+	public class A		 ---> Can be Inherited by any class
+	
+	public final class B ---> Can't be Inherited by any class
+	
+	** sealed class : Can be Inherited by Few classes only and Can't be Inherited by Other classes.
+					  - permits to be written atlast
+					  - Those permitted classes - should have sealed / non-sealed / final (For interface : sealed / non-sealed) and should extends sealedClass 
+		
+					  - non-sealed : can be Inherited by any class
+					  
+----------------
+	
+	sealed class A extends Thread implements Cloneable, Serializable permits B,C {
+	
+	}
+	
+	non-sealed class B extends A {
+	
+	}
+	
+	final class C extends A {
+	
+	}
+	
+	class D extends B {
+	
+	}
+	
+----------------
+	
+	sealed interface A permits B {
+	
+	}
+	
+	non-sealed interface B extends A {
+	
+	}
+
+================================================================
+	
+
+2. record class
+
+
+
+3. switch case
+4. collectors.teeing()
+5. collectors.toList()
+6. String - transform()
+7. String - indentOf() 
+8. instantOf
+
+===================================================================================================================================

@@ -1,0 +1,22 @@
+1xx - informational status codes
+2xx - Successfull Response codes
+
+200 - ok
+201 - created
+204 - No content
+
+3xx - Redirectional Responses
+301 - Moved permanently
+302 - Found & 307- Temporarly redirect
+
+4XX - Client Error Responses
+400 - Bad request
+401 - UnAuthorized
+403 - Forbidden
+404 - NOT FOUND
+
+5xx- Server Error Responses
+
+500 - internal server
+502 - Bad gateway
+503 - service unavailables

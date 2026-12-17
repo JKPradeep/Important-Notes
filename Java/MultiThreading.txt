@@ -1,0 +1,688 @@
+1. Introduction to MultiThreading
+
+2. The ways to define a Thread.   1. Extending Thread    2. Implementing Runnable Interface (I)
+
+3. Getting and Setting Name of a Thread
+
+4. Thread Priorities
+
+5. Methods to prevent Thread Execution 		1. yield() 			2. join()   	3. sleep()
+
+6. Synchronization
+							
+7. InterThread Communication
+
+8. DeadLock
+
+9. Deamon Threads
+
+10. MultiThreading Enhancements
+
+Demo1 --- Demo9
+==============================================
+
+1. Introduction to MultiThreading
+
+   MultiTasking - Executing Multiple Tasks simultaneously
+
+
+1. Process Based MultiTasking - Each Task is independent to Other Tasks. Suitable at OS level
+
+2. Thread Based  MultiTasking - Each Independent Part of Same Program is Thread. All Threads execute simultaneously. Suitable at Programmatic level
+
+	To reduce response time and improve performance
+
+	Due to Availability of Inbuilt APIs (Thread, Runnable(I), ThreadGroup...) in Java makes easier to develop MultiThreaded Applications in Java 
+	
+==============================================
+
+2. The ways to define a Thread.   1. Extending Thread    2. Implementing Runnable Interface (I)
+
+	* class Thread implements Runnable
+	* Runnable (I) - run()
+	* Thread Class - start() run()
+	
+			Runnable(I)
+		Thread     MyRunnable
+	MyThread
+	
+	
+Which approach is best in defining a Thread
+Implementing Runnable Interface (I) is recommended
+
+Extending Thread Class - No chance of extending any other Class, We are missing Inheritance benefit
+
+==============================================
+Demo1
+
+1. Defining a Thread by Extending Thread
+
+class MyThread extends Thread
+{
+	public void run()
+	{
+	
+		// Code inside run is called JOB OF A THREAD
+		for (int i=0; i<10; i++)
+		{
+			sop("Child Thread")
+		}
+	
+	}
+}
+
+
+class ThreadDemo
+{
+	p s v main()            					// main Thread
+	{
+												// Main Thread creates a Child Thread
+		MyThread t = new MyThread();            // Thread instantization
+		
+		t.start();                             // starting of a thread // main Thread starts Child Thread
+		
+												// We have 2 threads. main and child
+		
+		for (int i=39; i<50; i++)
+		{
+			sop("Main Thread")
+		}
+		
+	}
+}
+
+==============================================
+
+Thread Scheduler :
+
+	Guaranteed output may not be given (Order)
+
+	Changes RUN to RUN 
+
+==============================================
+
+Why t.run() should not use ?
+
+	Will not create separate Thread, it executes normal method call
+	
+	t.start() ==> A new Thread is created for execution of run() method
+
+==============================================
+
+start()
+
+	1. Register this Thread with Thread Scheduler
+	2. Perform all other mandatory activities
+	3. Invoke run() 
+		 run() without arguments
+
+==============================================
+
+LifeCycle
+
+1. MyThread t = new MyThread();          New / Born State  
+		t.start()   - Register in Thread Scheduler
+2. Ready / Runnable
+		if Thread Scheduler allocates Processor
+3. Running
+		if run() method completes.   
+						Thread.yield() goes back to Ready/ Runnable state
+4. Dead
+
+=============================================
+After Starting a Thread, if we start again - We get java.lang.IllegalThreadStateException 
+=============================================
+
+Demo2
+
+2. Defining a Thread by implementing Runnable Interface
+
+	Runnable(I) - java.lang.* - Contains run()
+
+class MyRunnable implements Runnable
+{
+	p v run()
+	{
+		// Code inside run is called JOB OF A THREAD
+		for (int i=0; i<10; i++)
+		{
+			sop("Child Thread")
+		}
+		
+	}
+}
+
+
+class ThreadDemo
+{
+	p s v main()
+	{
+		MyRunnable r = new MyRunnable();
+		Thread t = new Thread(r);   r=> Target Runnable
+		t.start();
+		
+		for (int i=39; i<50; i++)
+		{
+			sop("Main Thread")
+		}
+		
+	}
+}
+
+=============================================
+
+Thread Class Constructors :
+
+Thread t = new Thread();
+Thread t = new Thread(Runnable r);
+
+Thread t = new Thread(String name);
+Thread t = new Thread(Runnable r, String name);
+
+
+Thread t = new Thread(ThreadGroup g, String name);
+Thread t = new Thread(ThreadGroup g, Runnable r);
+Thread t = new Thread(ThreadGroup g, Runnable r, String name);
+
+Thread t = new Thread(ThreadGroup g, Runnable r, String name, long stackSize);
+
+
+=============================================
+
+Demo3: Name of a Thread
+
+Thread.currentThread().getName()
+
+Thread t1 = new Thread();
+t1.getName()
+
+Thread.currentThread().setName("Thread-11-pk");
+
+=============================================
+
+Demo4, Demo5: 
+
+Thread Priorities :
+
+Valid Priority Range 1 to 10
+
+	Thread MIN Priority : 1
+	Thread NORMAL Priority : 5
+	Thread MAX Priority : 10
+
+
+Thread Scheduler will use Priorities in allocating Processor
+
+If 2 threads having same Priority, then we can't expect exact Execution Order
+
+public final int getPriority()
+public final void setPriority(int P)
+
+RE : IllegalArgumentException
+
+
+Default Priority for main Thread is 5
+All remaining Threads Default Priority is inherited from Parent to Child
+ // Inherited from Parent Thread
+
+
+Thread.currentThread().getPriority();
+
+Thread t1 = new Thread();
+t1.getPriority()
+
+Thread.currentThread().setPriority(7);
+
+
+// Some OS ThreadPriorities may not work - Need to get Patch
+
+=============================================
+
+ Methods to prevent Thread Execution 		1. yield() 			2. join()   	  3. sleep()
+
+Demo6
+1. yield() method : To pause Current Execution Thread & to give chance for waiting Thread of same Priority
+
+	run time taking for Current Thread 10000Hrs, Remaining Threads runtime 10ms but has to wait until 10000Hrs. To overcome yield() is used
+
+
+	public static native void yield()
+
+	native : Method not implemented in Java
+
+	yield.png
+
+
+Demo7
+2. join() : If a Thread wants to wait until completion of some other Thread
+
+	If a Thread t1 wants to wait until completing Thread t2, then t1 has to call t2.join()
+
+    If t1 executes t2.join() => then immediately t1 will be entered into waiting State until t2 completes
+    Once t2 completes then t1 can continue its execution
+    
+    
+  venue fixing activity t1
+  wedding cards Printing t2 ... t1.join()
+  wedding cards distribution t3 ... t2.join()
+  
+  public final void join() throws InterruptedException
+  public final void join(long ms)		- Waiting until time long ms. 
+  public final void join(long ms, int ns)
+
+
+	InterruptedException. It is a Checked Exception. 
+
+	join.png
+	
+	1. Main Thread has to wait until completion Child Thread
+
+
+Demo8
+	2. Child Thread has to wait until completion Main Thread
+		==> Child Thread has to call join() method on main Thread
+
+
+Deadlock Situation : 
+	1. If main method calls join() method on Child thread object && Child method calls join() method on Main thread object 
+				=> Both Threads will wait forever => Program will be paused / Strucked. 
+	
+	2. Thread.currentThread().join() in main() method => main Thread waits until main Thread completion => Program will be Strucked. 
+		If a Thread calls join() method on same Thread itself => Thread need to wait infinite time => Program will be Strucked.  => Deadlock
+
+
+Demo9		
+3. sleep()
+	
+	If a Thread don't want to perform any operation for a particular amount of time
+	Eg :PPT : Sliding -> Each Slide has to pause for 2 minute and go to next slide.
+	
+	
+	public static native void sleep(long ms) throws InterruptedException  - Not implemented in Java (native)
+	public static void sleep(long ms, int ns) throws InterruptedException - Implemented in Java (no native)
+	
+	sleep.png
+	
+	-----------
+	
+	Analogy :	When we wake from sleep 1. Sleep Time Over 			2. someone interrupts and trying to wake
+	
+=============================================
+
+Demo9
+	According to situation -> Interruption is also good
+	
+	A Thread interrupts other Sleeping / Waiting Thread only
+	
+	public void interrupt()
+	
+	If Target Thread entered into Sleeping/ Waiting state, then immediately interrupt call will interrupt Target Thread
+	
+	When interrupt() call will be wasted?  Target Thread never went to Sleeping/ Waiting state in its lifetime i.e., before Thread dead 
+	
+
+=============================================
+
+From Demo10  ---------- Synchronization
+
+	Multiple Threads operating on same Java Object simultaneously ==> We may get DataInconsistency problem  - ***Race Condition***
+	==> To avoid, we use Synchronization
+	
+	synchronized is the modifier Applicable for Methods / Blocks (but not for classes/ variables)
+	
+	If method or block declared as synchronized -> only one Thread is allowed to execute that method or block on given object
+
+
+Disadvantages: Waiting Time for Threads will increase
+
+	Internally 'lock' concept is used in Synchronization 
+	lock concept is based on Object ==>   t1 -> l(obj)
+	
+	While a Thread executing Synchronized method, the remaining Threads are not allowed to execute any Synchronized methods on same Object, 
+	But remaining Threads are allowed to execute NonSynchronized methods simultaneously
+	synchronized1.png
+
+
+Object ----> 1. synchronized Area  2. nonsynchronized Area 
+
+
+
+Train Ticket - Booking Ticket
+synchronized methods {
+	Object state will change - Add/ Delete / Modify/ Replace / Remove
+}
+Only one Thread at a time
+
+
+
+
+Train Ticket - Check Availabilty of Tickets
+nonsynchronized methods {
+	Object state won't change - Read Operation
+}
+Multiple Threads at a time
+
+
+
+class ReservationSystem{
+
+	nonsynchronized checkAvailblity{
+	
+	}
+
+
+	synchronized bookTicket{
+	
+	}
+}
+
+
+-----------
+
+static synchronized Display()..  - class Level Lock
+
+-----------
+Demo11
+synchronized Block:
+
+A few lines are required synchronization -> Enclose those lines as Synchronized block (than synchronized method)
+
+We can declare synchronized Block as follows
+
+
+1. To get Lock of Current Object
+
+	synchronized (this){
+		---
+		---
+	}
+
+
+2. To get Lock of Particular Object b
+	
+	synchronized (b){
+		---
+		---
+	}
+
+
+3. To get Class Level Lock
+	
+	synchronized (Display.class){
+		---
+		---
+	}
+	
+	
+Lock is Applicable for Class / Object but lock not applicable for primitive values
+	int x = 10;
+	synchronized(x)
+	{
+	}
+	Compile Error : Found int, but required reference
+
+
+=============================================
+
+Demo12
+Demo13
+Demo14
+
+InterThread Communication :
+
+	The Thread which is expecting updation is responsible to call wait() method. Then immediately the Thread will enter into Waiting state.
+	
+	The Thread which is responsible to perform Updation. After performing Updation, It is responsible to call notify() method. Then waiting thread will get that notification and continue its execution with those updated items.
+	
+	Thread inter communicate using wait() notify() notifyAll() methods.
+	Above methods present in Object Class. Why?? Bcz Thread can call these methods on any Java Object
+	
+	
+	To call wait() / notify() / notifyAll() methods on any object, Thread should be lock of the object => Thread should be in synchronized area.
+	RuntimeException :IllegalMonitorStateException
+	
+	If a Thread calls wait() method on any object, it immediately releases lock of that particular object and entered into waiting state.
+	If a Thread calls notify() method on any object, it releases lock of that particular object but may immediately.
+	
+	Except wait() / notify() / notifyAll() methods, there is no other method where Thread releases Lock.
+	
+	
+	public final void wait() throws InterruptedException 	--> 	wait until notification
+	public final native void wait(long ms)   --> wait for long ms
+	public final void wait(long ms, int ns)  --> 
+	
+	
+	public final native void notify()		
+	public final native void notifyAll() -- All waiting Threads will be notified related to the Particular Object
+
+
+interThreadWait.png
+
+
+=============================================
+
+Demo15
+
+DeadLock :
+	If 2 Threads are waiting for each other forever.
+	By using synchronized keyword, we can overcome Deadlock
+
+
+=============================================
+
+
+DeadLock Vs Starvation :
+
+DeadLock : 	Long waiting where waiting never ends
+Starvation : Long waiting where waiting ends	
+				1Crore Threads. 
+				1 Thread -> Priority 1
+				Remaining Threads -> Priority 10
+
+=============================================
+
+Daemon Threads :
+
+Demo16
+Objective : Provide support for NonDaemon Threads
+
+	The thread which is executed in background
+	1. Garbage collector  - No. of bytes of Free memory will be improved. Here Daemon Thread acts as Support to MainThread
+	2. Attach Listener
+	3. Signal Dispatcher
+
+
+Usually Daemon Threads are in Low Priority. But it can run with High Priority.
+
+public boolean isDaemon()
+public void setDaemon(boolean b)  -- 
+Once Thread Started, We can't change the state of Thread. Otherwise we get IllegalThreadStateException
+
+Whenever Last NonDaemonThread is terminated, Automatically all Daemon Threads will be terminated 
+
+=============================================
+
+Java MultiThreading is implemented in 2 models 
+
+1. Green Thread Model - (depreciated)
+	The Thread completely managed by Jvm without taking underlying support of OS. Here few OS only supports like SUN Solaries
+ 
+2. Native OS model - 
+	The Thread which is managed by Jvm with the help of underlying support of OS. eg:- windOwS OS
+
+
+==============================================
+
+How to Stop a Thread
+
+	t.stop() in Thread class - depreciated
+	Not Good to use
+		
+==============================================
+
+How to suspend and resume of a Thread-11-pk
+
+	t.suspend() - depreciated
+	t.resume()  - depreciated
+
+==============================================
+
+Lifecycle of a Thread
+
+	lifecycle.png
+
+==============================================
+
+
+Demo17 -/..... MultiThreading Enhancements 
+
+
+Demo17
+ThreadGroup - 1. SystemGroup   2.mainGroup
+
+1. SystemGroup Contains several SystemLevel Threads. 
+		1. Finalize
+		2. Signal Dispatcher
+		3. Reference Handler
+		4. Garbage Collector....
+
+2. mainGroup - mainThread belongs to this group
+
+ThreadGroup.png
+
+
+	Based on functionality we can group Threads as a single unit
+	In addition, subThreadGroups can also be present
+
+	Every ThreadGroup is child Group of System Group. Hence SystemGroup acts as Root for all ThreadGroups in Java
+
+
+
+Thread is Java Class and direct Child class of Object. present in java.lang package 
+ThreadGroup is Java Class and direct Child class of Object. present in java.lang package 
+
+ThreadGroup g = new ThreadGroup(string gname) - 
+	Creates a New ThreadGroup with specified GroupName.
+	The parent of this new group is ThreadGroup of currently executing Thread
+
+
+ThreadGroup g = new ThreadGroup(threadgroup g, string gname) - 
+	Creates a New ThreadGroup with specified GroupName.
+	The parent of this new ThreadGroup is specified GroupName.
+
+system - main - FirstGroup - SecondGroup
+
+==============================================
+
+Demo18
+java.util.concurrent.*
+
+The problems with Traditional Synchronized keyword 
+1. No flexibility to try for lock without waiting
+2. No way to specify max waiting time for a Thread to get Lock. so that Thread will wait until getting lock which may create Performance problems which may cause deadlock
+3. If Thread release lock, which waiting thread will get lock, we don't have any control on it
+4. No API to listout all waiting threads for a lock
+5. synchronized keyword have to use either at method / block level. But can't use across Methods.
+
+	To overcome, SUN used concurrent package
+	
+Lock Interface: ReentrantLock
+Lock Object is similar to implicit lock acquired by a thread to execute synchronized block/ method	
+More extensive operations.  
+
+void lock()  
+	ReentrantLock l = new ReentrantLock();
+	l.lock();
+
+void unlock()
+
+boolean tryLock()
+		if(l.tryLock)
+		{
+			Safe Operations
+		}
+		else
+		{
+			Alternative Operations
+		}
+
+
+boolean tryLock(1000, TimeUnit.MILLISECONDS)
+		TimeUnit in Concurrent Package
+
+void lockInterruptibly()
+
+
+
+1. ReentrantLock l = new ReentrantLock();
+2. ReentrantLock l = new ReentrantLock(boolean fairness);  - Long waiting Thread should get chance - if true
+
+
+==============================================
+
+Demo19
+Thread Pool (Executor Framework):
+
+	Creating a new thread for every job may create performance and memory problems
+	To overcome, we should go for ThreadPool
+	ThreadPool is a pool of already created threads ready to do our job
+	Java 1.5v introduces threadpool framework. (Executor Framework)
+
+	ExecutorService service = Executors.newFixedThreadPool(3)
+	
+	service.submit(myRunnableJob)
+	service.shutdown()
+	
+	While designing WebServers and ApplicationServers => We use ThreadPool concept
+	
+==============================================
+
+Demo20 :
+Callable and Future
+
+--> Runnable - void run() --> will not return anything to the caller
+
+
+class myCallable implements Callable
+{
+	public Object call() throws Exception
+	{
+	
+	}
+}
+
+To hold returned value in callable -> use Future Object
+
+
+==============================================
+
+ThreadLocal
+
+	Provides ThreadLocal Variables
+	ThreadLocal class maintains value per Thread basis
+	Each ThreadLocal maintains a seperate value like userId, TxnId.. for each Thread accesses that Object
+
+	Thread can access its localvalue, can manipulates / removes its value
+	
+	In every part of the code which is executed by the thread, we can access its local variable
+	
+
+==============================================
+
+ThreadScheduler / TimeSlicing :
+
+
+
+==============================================
+
+Volatile *** : Used for Variables / Properties.
+
+used for fields. Taken from Main Memory (Not Thread cACHE memory)
+
+==============================================
+
+CompletableFuture : 
+
+
+
+==============================================

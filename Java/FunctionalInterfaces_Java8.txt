@@ -1,0 +1,232 @@
+
+java.util.function.* Package
+=================================================================
+
+https://goo.gl/ujVNJH
+https://www.youtube.com/watch?v=WQEPH5nSEqU&list=PLgOxtZxh0fQwTbgMDelGmIMEJB7sp3rxd&index=8
+
+Plz contact our online team durgasoftonlinetraining@gmail.com or call us on this number +918885252627, 7207212427/28
+
+=================================================================
+
+FunctionalInterface : An Interface contains only one Abstract Method is called FunctionalInterface
+					 	 & Can consists any No. of Default/ Static methods
+					 	 	
+=================================================================
+
+Predefined FunctionalInterface - Predicate, Function..
+
+java.util.function package
+---------------------------
+
+		Single Argument Predefined Functional Interfaces
+		
+		Predicate
+		Function
+		Consumer
+		
+		Supplier
+		
+		---------------------
+		
+		Two Argument Predefined Functional Interfaces
+		
+		BiPredicate
+		BiFunction
+		BiConsumer
+		
+		BiSupplier - Doesn't Exist. Not possible to return 2 responses
+		---------------------
+		
+		Primitive Predefined Functional Interfaces
+		
+		IntPredicate
+		IntFunction
+		IntConsumer
+		
+		IntSupplier
+---------------------------
+
+
+1. Predicate(I) : Return Type Boolean
+	Conditional Check
+	
+	interface Predicate<T>
+	{
+		boolean test (T t);
+	}
+	
+
+Predicate Joining
+
+Predicate p1
+Predicate p2
+
+p1.and(p2) - Short Circuiting AND - if One false => Whole Condition False - Won't Check Next Conditions
+p1.or(p2)  - Short Circuiting OR -  if One true  => Whole Condition True  - Won't Check Next Conditions
+p1.negate()
+
+---------------------------
+
+
+2. Function(I)  : Return Type R
+
+	interface Function<T, R>
+	{
+		R apply (T t);
+	}
+
+Performing some operation on Input(T) and returning Result(R)
+
+
+Function Chaining:
+
+Function f1
+Function f2
+
+f1.andThen(f2).apply(i)  // First f1 and the result followed by f2
+
+f1.compose(f2).apply(i)  // First f2 and the result followed by f1
+
+In General
+f1.andThen(f2).andThen(f3).apply(i)  // First f1 and then f2  and then f3  will be applied
+
+---------------------------
+
+3. Consumer(I) : Return Type void : Won't return anything i.e., input consuming
+
+	interface Consumer<T>
+	{
+		void accept(T t);
+	}
+
+Just for Printing Purpose only
+
+
+c1.andThen(c2).andThen(c3).accept(t)
+
+---------------------------
+
+4. Supplier(I) : Return something without input i.e., Output Suppling 
+
+	interface Supplier<R>
+	{
+		R get();
+	}
+
+---------------------------
+
+Two Arguments
+
+BiPredicate(I) :
+
+	interface BiPredicate<T, U>
+	{
+		 boolean test(T t, U u);
+	}
+
+Predicate Joining : and  or negate
+
+
+BiFunction(I) :
+	
+	interface BiFunction<T, U, R> 
+	{
+		 R apply(T t, U u);
+	}
+	
+Function Chaining : andThen
+
+
+BiConsumer(I) :
+
+	interface BiConsumer<T, U> 
+	{
+		void accept(T t, U u);
+	}
+	
+Chaining : andThen
+
+---------------------------
+
+AutoBoxing and AutoUnboxing  int (input) -> Integer (predicate) -> int (for Calculation) -> Performance Issue, So Go for Primitive Predicate		
+
+
+Primitive Predicate : 							 				
+IntPredicate
+DoublePredicate
+LongPredicate
+
+
+Primitive Function :
+I - int
+D - double
+L - long
+A - Return Type Anything
+
+IntFunction<I, A>
+DoubleFunction<D, A>
+LongFunction<L, A>
+
+IntToDoubleFunction
+IntToLongFunction
+DoubleToIntFunction<D, I>   int applyAsInt(double )
+DoubleToLongFunction
+LongToIntFunction
+LongToDoubleFunction
+
+
+ToIntFunction<A, I>   int applyAsInt(A ) 
+ToDoubleFunction
+ToLongFunction
+
+ToIntBiFunction<A1,A2, I>   int applyAsInt(A1, A2) 
+ToDoubleBiFunction
+ToLongBiFunction
+
+
+
+
+Primitive Consumer : 							 				
+IntConsumer
+DoubleConsumer
+LongConsumer
+
+ObjIntConsumer
+ObjDoubleConsumer : Similar to BiConsumer . First arg: A, Second Arg: Double
+ObjLongConsumer
+
+
+Primitive Supplier :
+BooleanSupplier : getAsBoolean()						 				
+IntSupplier
+DoubleSupplier
+LongSupplier
+
+---------------------------
+
+Specialized Function:
+
+UnaryOperator(I) <T, T>: Child Class to FunctionInterface
+If Input and Output type is Same => Go for UnaryOperator
+
+Primitive UnaryOperator : 							 				
+IntUnaryOperator
+DoubleUnaryOperator
+LongUnaryOperator
+
+
+BinaryOperator(I) <T,T,T>: Child Class to BiFunctionInterface
+If Both Input Types and Output type is also same => Go for BinaryOperator
+
+
+Primitive BinaryOperator : 							 				
+IntBinaryOperator
+DoubleBinaryOperator
+LongBinaryOperator
+
+
+=================================================================
+
+
+
