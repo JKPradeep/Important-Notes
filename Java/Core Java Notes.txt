@@ -74,6 +74,9 @@
 	
 	IDE : Eclipse / STS / IntelliJ
 	Integrated Development Environment
+	
+	Code Formatting : Ctrl+Alt+L
+	Remove / Omit Unused Imports: Ctrl+Alt+O
 
 ===================================================================================================================================
 
@@ -1132,7 +1135,7 @@ Keywords :
 					
 ===========================================END OF BASICS============================================================================
 
-=========================================== EXCEPTION HANDLING======================================================================
+=========================================== EXCEPTION HANDLING ======================================================================
 
 Exception Handling :-
 
@@ -1143,7 +1146,6 @@ Exception Handling :-
 	try catch finally 
 	throw throws
 
-
 							Throwable
 				    Exception         Error 
 		      Unchecked  Checked
@@ -1151,7 +1153,7 @@ Exception Handling :-
 
 	1. Checked Exception : Checked by Compiler : IO Exception, SQL Exception, FileNotFound Exception....
 	
-	2. Unchecked Exception : Unchecked by Compiler : RuntimeException (Arithmetic Exception,  NullPointer Exception, ClassCast Exception, IndexOutOfBoundException)
+	2. Unchecked Exception : Unchecked by Compiler : RuntimeException (Arithmetic Exception,  NullPointer Exception, ClassCast Exception, IndexOutOfBound Exception)
 	** IndexOutOfBoundException : 1. ArrayIndexOutOfBoundException 2. StringIndexOutOfBoundException
 
 	throw : The "throw" keyword is used to throw an exception.
@@ -1159,33 +1161,29 @@ Exception Handling :-
 	throws :  The "throws" keyword is used to declare exceptions. 
 			  It specifies that there may occur an exception in the method. 
 			  It is always used with method signature.
-
-			 method with throws used for CheckedException only...
+			  method with throws used for CheckedException only...
 
 
 Exception : An exception is an event that disrupts the normal flow of the program
 
-	We shouldn't keep throw in try block.. bcz it can be overided by catch throw
-
 	try
 	{
-		throw new 
+		throw new Exception("")
 	}
 	catch(Excepiton e)
 	{
-		throw new 
+		throw new Exception()
 	}
 	
 ** Custom Exception : extends RuntimeException 
 
 **For each try block there can be zero or more catch blocks, but only one finally block.
-** Multiple Catch Blocks -> 1st Block : ArithmeticException -> 2nd Block Exception
-
+** Multiple Catch Blocks -> 1st Block : ArithmeticException -> 2nd Block : Exception
 
 ** 	try - finally
 	try - catch
 	try - catch - finally
-	try - catch - ---catch--- - catch - finally
+	try - catch ---- catch ---- catch - finally
 
 Exception Propagation : RuntimeException -> Exception -> Throwable -> JVM 
 
@@ -1194,7 +1192,7 @@ Error : Error is irrecoverable. Some example of errors are OutOfMemoryError, Vir
 finally : 
 	Java finally block is always executed whether an exception is handled or not.
 	finally block in Java can be used to put "cleanup" code such as closing a file, closing connection, etc.
-	The finally block will not be executed if the program exits (either by calling System.exit() or by causing a fatal error that causes the process to abort).
+	The finally block will not be executed only if the program exits (either by calling System.exit() or by causing a fatal error that causes the process to abort).
 
 =========================================== END OF EXCEPTION HANDLING===========================================================================
 
