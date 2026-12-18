@@ -1,9 +1,9 @@
-17-12-2026
+18-12-2026
 
 										CORE JAVA
 										
 	Basics
-	Oop's - Object Oriented Programming
+	Oops - Object Oriented Programming
 	ExceptionHandling
 	
 	Collection
@@ -119,31 +119,46 @@ xxx public xxx class Employee {
 	
 }  -- Use without public here
 
----------------------------
 
-InnerClass : Keep related code together
+class Employee {
+    String name;
+}
 
-Shadowing typically occurs when there is a name conflict between a member (variable or method) in the outer class and a member in the inner class. 
-In such cases, the inner class member will "shadow" the outer class member within the scope of the inner class.
-
-Class defined inside a Method.
-Class defined inside a Class.
-
-Hide implementation details: Users of Car don’t need to work with Engine directly.
-
-class Car {
-    private String model = "Civic";
-
-    class Engine {                 // Inner class
-        void start() {
-            System.out.println(model); // Can access Car's private fields
-        }
+public class Demo {
+    static void main(String[] args) {
+        -------
     }
 }
 
-Car car = new Car();
-Car.Engine engine = car.new Engine();
-engine.start();
+---------------------------
+
+Nested Class: Class inside a class (non-static inner class / static inner class)
+
+	class Bank {
+		private String name;
+
+		class Account {
+			void printBankName() {
+				System.out.println(name); // Can access Bank's private field
+			}
+		}
+	}
+
+To create an Account, you first need a Bank object
+	Bank bank = new Bank();
+	Bank.Account account = bank.new Account();
+	account.printBankName();
+
+	Account belongs to one particular Bank and needs access to that bank’s data
+	Account is a non-static inner class. It groups account-related behavior inside Bank and lets it access that specific Bank object’s private data, such as name
+
+
+
+InnerClass: An inner class is a non-static nested class.
+
+LocalClass: Class inside a method
+			A local class is available only inside that method. 
+			A local class is useful when the helper is small and used only by one method.
 
 ===================================================================================================================================
 
@@ -155,22 +170,25 @@ Access Level :
 					 The protected members are inherited by the child classes and can access them as its own members.
 					 We can access protected members only by using child class reference.
 				 
-	3. default (without keyword) - Within Package
+	3. default (without keyword) - Within Package / package-private
 	
 	4. private		- Within Class
 
-		Class 		- public
-		methods 	- public / private
-		properties 	- private
 
+In General,
+	Class 		- public (A nested class can be private)
+	methods 	- public / private
+	properties 	- private
 
-** Nested Method : 
-	method1()
-	{
-		method2()
+------------------------------------
+
+** Nested Method :  Java does not allow you to declare a method inside another method. So this is invalid
+	void process() {
+		void run() { } // Compile error
 	}
 
-The properties, methods, Class which are not declared using any access modifiers => considered as default
+
+The properties, methods, Class which are not declared any access modifiers => considered as default
 
 Question :
 	Parent Method has Public access modifiers and Child has Private access modifiers.. Is it wrong ?
@@ -413,6 +431,9 @@ static  :   static is used for a constant variable / method that is same for eve
 		Child Class  - public static void play(){}  -- Can't be Overriden, But we can write like this. Compile Time we can know, which is called 
 													-- It is called Method-Hiding (Not Method-Overriding)
 		
+		
+	Question: Can we use static keyword for class ?
+				Yes, but only for a nested class. A top-level class cannot be declared static.
 
 final	:
 			Class		- Can't Extend
@@ -551,15 +572,21 @@ Multiple Arguments in a method :
 ===================================================================================================================================
 
 * Use '==' for Primitive dataTypes (No Methods) 
-* Use 'equals' Method for Objects (String)
+
+* Use '==' for Objects (Reference Comparison) 
+* Use 'equals' Method for Objects (Content Conparison, but Ovverides equals() / hashcode())
+
+* Use 'equals' Method for String (Content Comparison)
 	
 	int rollNo;
+	Employee e;
 	String name;
-	
+		
 	* rollNo == rollNo1;
 	
-	* Objects.equals(name, name1) 
-	  name.equals(name1)          // String - Internally In String Class - Calling Objects.equals(s1, s2)
+	* Objects.equals(e, e1) 
+	  
+	* name.equals(name1)
 	
 ===================================================================================================================================
 
@@ -627,7 +654,7 @@ lang Package :
 	Every class has 'Object' as a superclass. 
 	All objects, including arrays, implement the methods of this class.
 
-	Methods in Object Class :
+Methods in Object Class :
 1. toString()
 
 	public String toString() {
@@ -678,12 +705,12 @@ lang Package :
 	** In General, '==' Reference Comparison (i.e., Address Comparison, Content Comparison),
 
 
-	**  Override .equals() refers to Content Comparison
+	** Override .equals() refers to Content Comparison
 	** Anyhow we have '==' for Reference comparison, So Override .equals() for Content Comparison.
 	
 
 Question : hashCode() and equals() contract ?
-	Ans : If we Override equals() method for content comparison. We must override hashcode() also. 
+	 Ans : If we Override equals() method for content comparison. We must override hashcode() also. 
 			bcz there might be a possibility that 2 objects may fall into different buckets which is Incorrect
 
 	Contractual Agreement :
@@ -784,7 +811,7 @@ Answer : 	Override equals() and hashcode() method for Content Comparison.
 	
 	The garbage collector identifies objects that are no longer reachable by the program. 
 	An object is considered unreachable if there are no references to it or if the references are cyclic and not reachable from any root.	
-	The garbage collector performs a mark-and-sweep algorithm. 
+	The garbage collector performs a 'mark-and-sweep algorithm'. 
 	It starts by marking all reachable objects from the root of the object graph. The roots include local variables, static variables, and active threads.
 	After marking, the garbage collector sweeps through the heap and removes the unmarked (unreachable) objects. 
 	This process effectively reclaims the memory occupied by those objects.
@@ -928,12 +955,9 @@ Polymorphism :
 		1. Method Overriding 		- Inheritance - extends - Parent Class, Child Class -- Method will be Overrided
 		* MethodName, ParametersType, ReturnType/covariant ReturnType   should Match 
 				
-*** A method signature in Java is the method’s name and parameterTypes (order also). Here return type, parameter names, and access modifier are not part of the signature
-		
-*** RunTime Polymorphism can't be achieved with Data members => Reference Object datamembers will be called. ***
- 
-	-----------------
-	Question : Upcasting - Inheritance Concept :  Refers to MethodOverriding (Will not consider any DataMembers to Overload)
+*** In General, A method signature is the method’s name and parameterTypes (order also). Here return type, parameter names, and access modifier are not part of the signature
+	
+Question : Upcasting - Inheritance Concept :  Refers to MethodOverriding (Will not consider any DataMembers to Overload)
 
 			class P {
 				int a = 20;
@@ -955,8 +979,8 @@ Polymorphism :
 			P p = new C();
 			p.a; 	 	// 20				--- DataMembers - Considers  REFERENCE OBJECT - ParentClass Variable
 			p.show();	// Child Purpose..	--- Methods     - Considers INITIALISED OBJECT- ChildClass Method
+			* RunTime Polymorphism can't be achieved with Data members => Reference Object datamembers will be called. *
 			
-
 
 * Covariant ReturnType : 
 			Child Class ReturnType can be used after JAVA 5
@@ -992,10 +1016,9 @@ Abstract Class -
 Interface   - 100% Abstraction - No Implementation
 			- Can see MethodName Signature only
 
-
-		Class --------> extends -----> Class
-		Class --------> implements --> Interface, Interface..
-		Interface ----> extends -----> Interface, Interface..
+	Class --------> extends -----> Class
+	Class --------> implements --> Interface, Interface..
+	Interface ----> extends -----> Interface, Interface..
 
 
 Diamond Problem - Multiple Inheritance is not possible
@@ -1008,14 +1031,13 @@ Diamond Problem - Multiple Inheritance is not possible
 	C1 impements P1, P2 (Interfaces)
 		C1 - implements here only
 	
-
 Eg: 
 	Calculator - abstract class
 	Calci      - interface
 
+
 * Abstract Method : No Implementation
 * Concrete Method : Implementation
-
 
 An abstract class -> can contain both abstract and concrete methods
 In interface -> ordinary methods are abstract by default; default and static methods can have bodies.
@@ -1050,6 +1072,7 @@ Serializable(I) : It is a Marker Interface.
 				  java.io.Serializable
 				  
 	* Marker Interface / Tag Interface : 	Interface Without  Methods / Attributes and marked by JVM
+											eg: Serializable, Cloneable
 											JVM provides special privileges to Marker Interface.
 											It indicates a signal or command to the JVM. It delivers the run-time type information about an object
 
@@ -1088,25 +1111,25 @@ Keywords :
 				public native String intern();				String.class
 				public final native Class<?> getClass();	Object.class
 	
-	volatile : 	field only
-				(non Synchronised) The thread cannot be blocked for waiting in case of volatile.
-				It guarantees that value of the volatile variable will always be read from the main memory, not from the local thread cache.
-			 
-	The volatile modifier is used to let the JVM know that a thread accessing the variable must always merge its own private copy of the variable with the master copy in the memory.			 
+	volatile : 	volatile is a 'field modifier' used when multiple threads share a variable. 
+				Write by one thread becomes visible to other threads that read it.
+				It guarantees that value of the volatile variable will always be read from the main memory, not from the local thread cache.	 
 				Accessing a volatile variable synchronizes all the cached copied of the variables in the main memory.
 			 
-	atomic :	Similar to Volatile keyword. Atomic keyword Used to store Arithmetic Operations results. Performance better than Volatile keyword.
-	AtomicInteger
+				Doesn't make compound operations such as count++.
+				(non Synchronised) The thread cannot be blocked for waiting in case of volatile.
+			 
+	atomic :	Similar to Volatile keyword, but has extra feature 'thread-safe'
+				Atomic keyword Used to store Arithmetic Operations results. Performance better than Volatile keyword. 
+				AtomicInteger :  AtomicInteger count = new AtomicInteger(0);
 	
-	synchronized : 	Synchronized keyword modifies code in blocks / methods.
+	synchronized : 	Synchronized keyword used for blocks / methods.
 					Threads can be blocked for waiting in case of synchronized.
 					Synchronized methods degrade the thread performance.
 
-	tranisent :	 	At the time of serialization, if we don’t want to save value of a particular variable in a file, then we use transient keyword. 
+	tranisent :	 	At the time of serialization, if we don’t want to save value of a particular variable in a file/ streams of bytes, then we use transient keyword. 
 					When JVM comes across transient keyword, it ignores original value of the variable and save default value of that variable data type.
-				
-					To mark the member variable not to be serialized when it is persisted to streams of bytes. 
-
+					
 ===========================================END OF BASICS============================================================================
 
 =========================================== EXCEPTION HANDLING======================================================================
