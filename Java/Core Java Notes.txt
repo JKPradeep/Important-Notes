@@ -989,7 +989,6 @@ Abstract Class -
 			 All methods in Abstract Class by default is Public
 			 Define all abstract methods in an Implemented Class.
 
-
 Interface   - 100% Abstraction - No Implementation
 			- Can see MethodName Signature only
 
@@ -1013,6 +1012,13 @@ Diamond Problem - Multiple Inheritance is not possible
 Eg: 
 	Calculator - abstract class
 	Calci      - interface
+
+* Abstract Method : No Implementation
+* Concrete Method : Implementation
+
+
+An abstract class -> can contain both abstract and concrete methods
+In interface -> ordinary methods are abstract by default; default and static methods can have bodies.
 
 ===================================================================================================================================
 
@@ -1047,10 +1053,9 @@ Serializable(I) : It is a Marker Interface.
 											JVM provides special privileges to Marker Interface.
 											It indicates a signal or command to the JVM. It delivers the run-time type information about an object
 
-
 	Preferable Default serialVersionUID (Unique IDentifier) -> To verify loaded class and serialized object are compatible
 
-	All fields are serializable -> To make any field not serializable -> It must be **Transient**.
+	All fields are serializable - To make any field not serializable -> It must be **Transient**.
 	** Static fields are not serializable (Static indicates it is not Object Level...).
 	
 ------------------------
