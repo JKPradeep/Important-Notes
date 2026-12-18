@@ -1236,8 +1236,6 @@ Array :
 	int[] ar = {10, 20, 30, 40, 50}; 	
 	System.out.println(ar);  // object Address - Output [I@77b52d12
 	
-	
-	// for Loop
 	for (int i=0; i<ar.length; i++)
 	{
 		System.out.println(ary[i]);
@@ -1277,7 +1275,8 @@ Compare for Loop - Iterator - forEach
 	}
 	no remove() method 
 
-Time Complexity Algorithm
+
+Time Complexity Algorithm : As Input Size Increases -> How much increase in Running Time
 
 ------------------------------------------------------------------------------
 
@@ -1296,7 +1295,7 @@ ArrayList : arr.size()
 
 ===================================================================================================================================
 
-Generics:
+Generics: Specify the Type
 
 	ArrayList al = new ArrayList();                       // Without Generic
 
@@ -1314,26 +1313,94 @@ Generics:
 	V – Value
 
 
-	Type of Java Generics:
-	1. Generic Classes : After ClassName<T>										-- Constructor  - Parameters
-	2. Generic Method  : <T> Before Method Signature()						   ---- Method Call  -- Parameters
+	Type of Java Generics: Either make Class as Generic < >  (or) make Method as Generic < >
 
+	1. Generic Classes : After ClassName<T>									   ---- Constructor -- Parameters
 
-public class Test1<T> {	
-	T obj;
-	public Test1(T obj) {
-		super();
-		this.obj = obj;
-	}
-}
-
-public class Test3 {	
-	<E> void genericDisplay(E element){
-		System.out.println(element.getClass().getName() + " : " + element);
-	}
-}
+			public class Test1<T> {	
+				T obj;
+				public Test1(T obj) {
+					super();
+					this.obj = obj;
+				}
+			}
+		
 	
-=======================================================CollectionFramework================================================================================
+	2. Generic Method  : <T> Before Method Signature()						   ---- Method Call -- Parameters
+
+			public class Test3 {	
+				<E> void genericDisplay(E element){
+					System.out.println(element.getClass().getName() + " : " + element);
+				}
+			}
+				
+	
+		-----------------
+		
+		import java.util.ArrayList;
+		import java.util.HashMap;
+		import java.util.List;
+		import java.util.Map;
+
+		class DataStore<T, U, E, K, N extends Number, V> {
+			private final T type;
+			private final U anotherType;
+			private final List<E> elements = new ArrayList<>();
+			private final Map<K, V> values = new HashMap<>();
+			private N number;
+
+			DataStore(T type, U anotherType, N number) {
+				this.type = type;
+				this.anotherType = anotherType;
+				this.number = number;
+			}
+
+			void addElement(E element) {
+				elements.add(element);
+			}
+
+			void put(K key, V value) {
+				values.put(key, value);
+			}
+
+			void setNumber(N number) {
+				this.number = number;
+			}
+		}
+
+
+		DataStore<String, Boolean, String, Integer, Double, String> store =	new DataStore<>("Inventory", true, 12.5);
+
+		store.addElement("Keyboard");
+		store.put(101, "Keyboard");
+
+		-----------------
+		
+1. Make the other class generic and declare its own E
+
+	class Display<E> {
+		void display(E element) {
+			System.out.println(element);
+		}
+	}
+
+	Display<String> display = new Display<>();
+	display.display("Hello");
+
+
+2. Make just the method generic if each call can use a different type
+
+	class Display {
+		<E> void display(E element) {
+			System.out.println(element);
+		}
+	}
+
+	Display display = new Display();
+	display.display("Hello");
+	display.display(42);
+
+====================================================== CollectionFramework ===============================================================================
 
 
 Collection : Not applicable for Primitive DataTypes (int..)  -  Applicable for WrapperClasses (Integer....)
