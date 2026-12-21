@@ -1423,7 +1423,7 @@ List(I), Set(I), SS(I), NS(I), Queue(I).... are Child Interfaces of Collection(I
 
 * 1. Collection(I) -   Group of Individual Objects as a Single Entity - (Map is not Included)
 
-Collection<E> extends Iterable<E> --> Interable(I)
+Collection<E> extends Iterable<E>. Here Iterable<T> is interface
 
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -1519,41 +1519,46 @@ Cursors :
 
 ------------------------------------------------------------------------------
 
-List<Integer> a = new ArrayList<>(List.of(12, 45, 56, 67));
+List<Integer> a1 = List.of(20, 31, 40, 51);
+List.of(...) creates an unmodifiable list. You can read its values, but operations such as add, remove, or set throw UnsupportedOperationException.
+	// a1.add(60); // Throws UnsupportedOperationException
+
+List<Integer> a2 = new ArrayList<>(List.of(20, 31, 40, 51));
+This creates a new, modifiable ArrayList containing the same values. You can add, remove, and replace elements.
+	a2.add(60); 	// Works
+	
+------------------------------------------------------------------------------
+
+List<Integer> a = List.of(12, 45, 56, 67);    // Unmodified List. No Remove Operation on this List
 List<Integer> b = List.of(67, 45, 34, 46, 67, 87);
 
 Subtract List a -  List b
 
-* using for loop :
-    List<Integer> aCopy = new ArrayList<>(a);  // ArraySize reduces While removing elements in List 'a' directly. So, Need to copy -> Otherwise we get ConcurrentModificationException
-											   // No remove method in for loop -> Better to go to Iterator
+List<Integer> aVar = new ArrayList<>(a);  // ArrayList : Size reduces While removing elements
 
-        for (Integer i : aCopy) {
-            if (b.contains(i)) {
-                a.remove(i);
-            }
-        }
+* Option 1: using for loop :
+    		
+			for (Integer i : aVar) {
+				if (b.contains(i)) {
+					aVar.remove(i);
+				}
+			}
 
-* Can we use Java Stream - map  ---- for above forloop : No
-	aCopy.stream().filter(i -> b.contains(i)).map(e -> a.remove(e));  // misunderstanding in the usage of streams. 
-			// The map operation in a stream expects a function that transforms each element of the stream, and it doesn't seem suitable for removing elements from another list.
+* Option 2: aVar.removeAll(b)	
+ 
+* Option 3:
+			 listA.stream().filter(i -> ! listB.contains(i)).collect(Collectors.toList())
+			 listA.stream().filter(i -> ! listB.contains(i)).toList()
 	
-  
- * Working : listA.stream().filter(i -> ! listB.contains(i)).collect(Collectors.toList())
+* Option 4: Use Iterator
+		
+			Iterator iterator = a.iterator();
+			while (iterator.hasNext()){
+				if (b.contains(iterator.next()))
+						iterator.remove();
+			}
+			System.out.println(a);		
 	
-* Use Iterator
-
-		Iterator iterator = a.iterator();
-        while (iterator.hasNext()){
-        	if (b.contains(iterator.next()))
-        			iterator.remove();
-        }
-        
-        System.out.println(a);		
-	
-
-* a.removeAll(b);
-
 -----------------------------------------------------------------------------
 Conversion of Collection:
 
@@ -1566,9 +1571,9 @@ Conversion of Collection:
 
 Utility Classes --- java.util.*		1. Collections   1. Arrays
 
-	1. Collections.sort(List l)
-	2. Collections.sort(List l,  Comparator c)
-	3. Collections.binarySearch(List l,  Object o)
+	1. Collections.binarySearch(List l,  Object o)
+	2. Collections.sort(List l)
+	3. Collections.sort(List l,  Comparator c) 
 	4. Collections.reverse(List l)
 	5. Sychronization for Thread Safety
 		Collections.synchronizedList(l)    ** Convert to SychronizedList
@@ -1578,7 +1583,6 @@ Utility Classes --- java.util.*		1. Collections   1. Arrays
 
 	1. Arrays.sort(String[] s)
 	2. Arrays.sort(String[] s,Comparator c)
-
 	3. Arrays.asList(String[] s)      // Get ListView Only, Internally it is a Array ** 
 
 ------------------------------------------------------------------------------
