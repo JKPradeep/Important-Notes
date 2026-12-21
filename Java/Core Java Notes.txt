@@ -1583,7 +1583,7 @@ Utility Classes --- java.util.*		1. Collections   1. Arrays
 
 	1. Arrays.sort(String[] s)
 	2. Arrays.sort(String[] s,Comparator c)
-	3. Arrays.asList(String[] s)      // Get ListView Only, Internally it is a Array ** 
+	3. Arrays.asList(String[] s)      // Get ListView Only, Internally it is an Array ** 
 
 ------------------------------------------------------------------------------
 
