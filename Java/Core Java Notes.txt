@@ -1589,23 +1589,21 @@ Utility Classes --- java.util.*		1. Collections   1. Arrays
 
 Collection(I)
 
-	.add(Object O) ** 
-	.remove(Object O)
-	.contains(Object O)
-	.isEmpty()
-	.size()
+	boolean .add(Object O) ** 
+	boolean .remove(Object O)
+	boolean .contains(Object O)
+	boolean .isEmpty()
+	int .size()
 
-	.addAll(Collection c)
-	.removeAll(Collection c)
+	boolean .addAll(Collection c)
+	boolean .removeAll(Collection c)
 	
 	.clear()
 
 	1. Iterator is applicable for all Collection
+	2. Serializable, Cloneable Interface is Applicable for all Collection Classes. 
 
-	2. Object[] a = c.toArray()                                 ** Convert Collection Object into ObjectArray
-
-	3. Serializable, Cloneable Interface is Applicable for all Collection Classes. 
-	(Tagged / Marker interface - No fields / No methods - Required ability will be provided by JVM)
+	3. Object[] a = c.toArray()                                 ** Convert Collection Object into ObjectArray
 
 ------------------------------------------------------------------------------
 
@@ -1618,7 +1616,7 @@ List(I) - ** InsertionOrder is Preserved **
 	.remove(int index)
 
 	.add(Object O)   - Collection(I) methods also applicable 
-	.remove(Object O)  //not applicable
+	.remove(Object O)  //Not applicable
 
 	.get(int index)			   - fetch
 	.set(int index, Object O)  - replace
@@ -1634,7 +1632,7 @@ List(I) - ** InsertionOrder is Preserved **
 	ArrayList al = new ArrayList();
 
 	ArrayList<Student> al = new ArrayList<Student>();
-	List<Student> al 	  = new ArrayList<Student>();    	*Preferable ?? --- Upcasting
+	List<Student> al 	  = new ArrayList<Student>();
 
 	l [70,  56,  30]
 	    0    1    2  - Index
@@ -1692,6 +1690,7 @@ HashTable : Removed in Java8
 			key%BucketSize - Collecting from Top of the Bucket
 
 			synchronized. threadsafe.  - Will not allow Null Values
+			
 
 HashMap:  - Underline Datastructure - HashTable
 			Not Synchronized. Not threadsafe.
