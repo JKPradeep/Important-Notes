@@ -640,7 +640,7 @@ To hold returned value in callable -> use Future Object
 
 ==============================================
 
-ThreadLocal
+ThreadLocal : 
 
 	Provides ThreadLocal Variables
 	ThreadLocal class maintains value per Thread basis
@@ -659,9 +659,8 @@ ThreadScheduler / TimeSlicing :
 
 ==============================================
 
-Volatile *** : Used for Variables / Properties.
-
-used for fields. Taken from Main Memory (Not Thread cACHE memory)
+Volatile *** : Used for Variables / Properties / Fields
+	Values Taken from Main Memory (Not Thread Cache memory)
 
 ==============================================
 
