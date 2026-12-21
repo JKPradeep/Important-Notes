@@ -1831,25 +1831,33 @@ ComparaTor(I) :
 
 ---------------------------------------------------------
 
-Q1: Sort in Increasing length Order. If 2 Objects have same length, then consider Alphabetical Order
+TreeSet Examples:
 
-	t.add(new StringBuffer("A"))
-	t.add(new StringBuffer("A"))
+	t.add("a");
+    t.add("A");  // [A, a]
 	
-	t.add("A")
-	t.add("A")
+	t.add("A");
+	t.add(new String("A"));  // [A]
 	
-	t.add(new String("A"))
-	t.add(new String("A"))
+	t.add("A");
+    t.add(new String("AB"));  // [A, AB]
 	
-	t.add("a")
+	t.add(new StringBuffer("AB"));
+    t.add(new StringBuffer("AB"));  // [AB]
 	
-	t.add(new StringBuffer("ABCD"))
-	t.add(new StringBuffer("AA"))
+	t.add(new StringBuffer("AB"));
+    t.add(new StringBuffer("ABCD")); // [AB, ABCD]
+	
+	t.add("A");
+    t.add(new StringBuffer("AB"));  // ClassCastException
+
+---------------------------------------------------------
+
+Q1: Sort in Increasing length Order. If 2 Objects have same length, then consider Alphabetical Order
 	
 	t.add("BBB")
 	t.add("ABCD")
-	t.add("YYY")
+	t.add("YYY")   // [ABCD, BBB, YYY]
 	
 
 Hint : String implements ComparableInterface, equals() method Overrided
