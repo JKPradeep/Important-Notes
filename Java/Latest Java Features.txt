@@ -1,0 +1,66 @@
+Java 17 Features :
+
+1. sealed class - 
+
+	public class A		 ---> Can be Inherited by any class
+	
+	public final class B ---> Can't be Inherited by any class
+	
+	** sealed class : Can be Inherited by Few classes only and Can't be Inherited by Other classes.
+					  - permits to be written atlast
+					  - Those permitted classes - should have sealed / non-sealed / final (For interface : sealed / non-sealed) and should extends sealedClass 
+		
+					  - non-sealed : can be Inherited by any class
+					  
+----------------
+	
+	sealed class A extends Thread implements Cloneable, Serializable permits B,C {
+	
+	}
+	
+	non-sealed class B extends A {
+	
+	}
+	
+	final class C extends A {
+	
+	}
+	
+	class D extends B {
+	
+	}
+	
+----------------
+	
+	sealed interface A permits B {
+	
+	}
+	
+	non-sealed interface B extends A {
+	
+	}
+
+================================================================
+	
+
+2. record class
+
+
+
+3. switch case
+4. collectors.teeing()
+5. collectors.toList()
+6. String - transform()
+7. String - indentOf() 
+8. instantOf
+
+===================================================================================================================================
+
+
+Java 25:
+Modifier 'public' is redundant for method 'main()' since Java 25
+static void main(String[] args) 
+
+
+Java 27:
+
