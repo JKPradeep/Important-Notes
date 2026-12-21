@@ -188,12 +188,11 @@ Demo4, Demo5:
 
 Thread Priorities :
 
-Valid Priority Range 1 to 10
+Valid Priority Range from 1 to 10
 
 	Thread MIN Priority : 1
 	Thread NORMAL Priority : 5
 	Thread MAX Priority : 10
-
 
 Thread Scheduler will use Priorities in allocating Processor
 
@@ -206,8 +205,7 @@ RE : IllegalArgumentException
 
 
 Default Priority for main Thread is 5
-All remaining Threads Default Priority is inherited from Parent to Child
- // Inherited from Parent Thread
+All remaining Threads Default Priority is inherited from Parent to Child   // Inherited from Parent Thread
 
 
 Thread.currentThread().getPriority();
