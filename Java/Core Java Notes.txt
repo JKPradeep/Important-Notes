@@ -78,6 +78,15 @@
 	Code Formatting : Ctrl+Alt+L
 	Remove / Omit Unused Imports: Ctrl+Alt+O
 	System.out.println -> sout + TAB
+	
+	Eclipse ShortCuts:
+		Ctrl + L  --> Particular line in a Class
+		Ctrl + O  --> Outline - All methods Name in a Class
+		Ctrl + Shift + O -> Omit Imports - Reorder
+		Ctrl + Shift + C -> Comment
+		Ctrl + F / I -> Indentation
+	
+	* debug - linebyline - breakPoint
 
 ===================================================================================================================================
 
@@ -1880,10 +1889,9 @@ Q2: 2.1 Sorting based on Id
 ---------------------------------------------------------
 
 Map(I) : 
-	Not Child Interface of Collection
-	Key Value Pair - called as Entry
-	Collection of Entry Objects is called Map
-
+	Map is Not Child Interface of Collection
+	Collection of Entry Objects is called Map (Key Value Pair - called as Entry)
+	
 	m.put(key, value)	**
 	m.remove(key)
 	m.get(key) 			** Returns Corresponding Value
@@ -1893,7 +1901,7 @@ Map(I) :
 	m.containsValue(value)
 
 		* keys are unique  - similar to set
-		* values can any thing - can be duplicate - similar to collection
+		* values can be anything - can be duplicate - similar to collection
 		* entry will also be unique - similar to set
 
 	1. Set         keySet()
@@ -1945,22 +1953,27 @@ Map(I) :
 			 
 
 2. LinkedHashMap :  Underline Datastructure - LinkedList + Map (Insertion Order preserved + Duplicates Keys not allowed, but Duplicates Values allowed)
-
-3. ConcurrentHashMap : Java8 - Replacement to HashTable -  Array Of Segments (Each Segment acts as a HashTable) - TheadSafe and Synchronized. 
-
-4. IdentityHashMap :
-			For HashMap -> Keys verfied on .equals()  (Content Comparison only)
-			For IdentityHashMap -> keys verfied on == (Address Comparison)
-		
-5. WeakHashMap : 
-			For HashMap -> 		  HashMap dominates GarbageCollector
-			For WeakHashMap ->    WeakHashMap dominated by GarbageCollector 
-								
-6. TreeMap : Underline Datastructure - Red-Black tree - BalancedTree
+			
+3. TreeMap : Underline Datastructure - Red-Black tree - BalancedTree
 			 TreeMap t = new TreeMap();
 			 TreeMap t = new TreeMap(Comparator c);
 
-7. MultiValuedMap : (Kind of Utility) 
+------------------
+
+4. ConcurrentHashMap : Java8 - Replacement to HashTable -  Array Of Segments (Each Segment acts as a HashTable) - TheadSafe and Synchronized. 
+
+5. IdentityHashMap :
+			For HashMap -> Keys verfied on .equals()  (Content Comparison only)
+			For IdentityHashMap -> keys verfied on == (Address Comparison)
+		
+6. WeakHashMap : 
+			A common use is a cache or auxiliary data store where entries should not keep their key objects alive unnecessarily.
+			Key = null -> No strong reference -  GarbageCollector may remove the entry
+			
+			For HashMap -> 		  HashMap dominates GarbageCollector ->  key = null; // HashMap still strongly holds the key
+			For WeakHashMap ->    WeakHashMap dominated by GarbageCollector 
+
+7. MultiValuedMap : Map<K, List<V>>
 		Each key having multiple values
 		{"color" : [red, blue],  "food" : [biryani, dal, pav]}
 
@@ -2053,708 +2066,6 @@ Queue (I) :
 		
 		Size of the Queue is Fixed
 
-=========================================JAVA 8 Features==========================================================================================
-
-JAVA 8 Features:
-
-1. FunctionalInterface
-2. Lambda Expression
-2. Predefined FunctionalInterface - Predicate, Function..
-6. Method reference, Constructor Reference ::
-4. Stream API :     ......reduce, flatMap....
-5. Default, Static Methods
-7. Date and Time API
-8. Optional Class
-10. CompletableFuture API
-11. HashTable Removed. ConcurrentHashMap Added
-12. Base64 Encode Decode
-13. Spliterator - in stream api
-14. Nashorn JavaScript Engine......
-
-=================================================================
-
-1. FunctionalInterface : An Interface contains only one Abstract Method (SAM - Single Abstract Method) is called FunctionalInterface
-					 	 & Can consists any No. of Default/ Static methods.
-					  
-	@FunctionalInterface Annotation is Optional
-
-	1. Runnable  		- run()
-	2. Comparable		- compareTo()
-	3. Comparator		- compare()
-	4. ActionListener	- actionPerformed()
-	5. Callable			- call()		- Similar to Runnable Interface. (Runnable doesn't return anything, but Callable returns)
-
-
-** Lambda Expressions are used in MultiThreading
-	Runnable - is a FunctionalInterface. Consists of run() method only. Go with Lambda 
-
-** Lambda Expressions are used in Collections
-   Comparator 	int compare(o1, o2)
-
-   Doubt : Comparable - compareTo()  equals()..?
-
---------------------------------------------------------
-			@FunctionalInterface
-			public interface Runnable {
-				public abstract void run();
-			}
-------------------
-			@FunctionalInterface
-			public interface Comparator<T> {
-			   
-				int compare(T o1, T o2);
-
-				boolean equals(Object obj);
-
-				default Comparator<T> reversed() {
-					return Collections.reverseOrder(this);
-				}
-			}
-------------------
-			@FunctionalInterface
-			public interface Function<T, R> {
-
-				R apply(T t);
-
-				default <V> Function<V, R> compose(Function<? super V, ? extends T> before) {
-					Objects.requireNonNull(before);
-					return (V v) -> apply(before.apply(v));
-				}
-
-				static <T> Function<T, T> identity() {
-					return t -> t;
-				}
-			}
----------------------------------------------------------
-
-2. Lambda Expression : ->
-
-	Functional Programming started, Concise Code, 
-	
-	Anonymous Function :	No function Name, No return Type, No Access Modifier
-	Lambda Expression is applicable for FunctionalInterface only.
-	
-	using Arrow -> token - functional implementation
-	
-	
-	interface A
-	{
-		public void show()
-		
-		// public void play() ----> one method
-	}
-	
-	
-	////////////\\\\\\\\\
-				class AA implements A
-				{
-					public void show()
-					{
-						s.o.p("Movie show");
-					}
-				}
-	////////////\\\\\\\\\
-	
-				class AAA 
-				{
-					p s v main()
-					{
-						A a = new AA();
-						a.show();
-					}
-				}
-	////////////\\\\\\\\\
-	
-				class AAA 
-				{
-					p s v main()
-					{
-						A a = new A()
-									{
-										public void show()
-										{
-											s.o.p("Movie show");
-										}		
-									}
-					}
-				}
-	////////////\\\\\\\\\
-	
-	class AAA
-	{
-		A a = ()-> {
-				sop("Movie Show")
-			 }
-	}
-	
-=================================================================
-
-Anonymous Inner Class Vs Lambda Expression  :
-
-	Anonymous Inner Class : Class Not having name
-
-	Thread t = new Thread();
-
-	* Anonymous Inner Class extends Thread Class
-		Thread t = new Thread(){
-				........
-				........
-		};
-
-	* Extending Runnable Interface ...Creating Child Class..  i.e., Implementing Class for Runnable Interface
-		Runnable r = new Runnable(){
-			.....run().. Go for Lambda...
-			........
-		};
-
-	Anonymous Inner Class where Implements FunctionalInterface -> Can replace with Lambda Expression
-
-=================================================================
-
-3. Predefined FunctionalInterface - Predicate, Function, Supplier, Consumer
-
-java.util.function package
----------------------------
-
-		Single Argument Predefined Functional Interfaces
-		
-		Predicate
-		Function
-		Consumer
-		
-		Supplier
-		
-		---------------------
-		
-		Two Argument Predefined Functional Interfaces
-		
-		BiPredicate
-		BiFunction
-		BiConsumer
-		
-		BiSupplier - Doesnt Exist. Not possible to return 2 responses
-		---------------------
-		
-		Primitive Predefined Functional Interfaces
-		
-		IntPredicate
-		IntFunction
-		IntConsumer
-		
-		IntSupplier
----------------------------
-
-
-i. Predicate(I) : Return Type Boolean
-	Conditional Check
-	
-	interface Predicate<T>
-	{
-		boolean test (T t);
-	}
-	
-
-	Predicate Joining
-
-	Predicate p1
-	Predicate p2
-
-	p1.and(p2) - Short Circuiting AND - if One false => Whole Condition False - Won't Check Next Conditions
-	p1.or(p2)  - Short Circuiting OR -  if One true  => Whole Condition True  - Won't Check Next Conditions
-	p1.negate()
-
----------------------------
-
-
-ii. Function(I)  : Return Type R
-
-	interface Function<T, R>
-	{
-		R apply (T t);
-	}
-
-	Performing some operation on Input(T) and returning Result(R)
-
-
-	Function Chaining:
-
-	Function f1
-	Function f2
-
-	f1.andThen(f2).apply(i)  // First f1 and the result followed by f2
-
-	f1.compose(f2).apply(i)  // First f2 and the result followed by f1
-
-	In General
-	f1.andThen(f2).andThen(f3).apply(i)  // First f1 and then f2  and then f3  will be applied
-
----------------------------
-
-iii. Consumer(I) : Return Type void : Won't return anything i.e., input consuming
-
-	interface Consumer<T>
-	{
-		void accept(T t);
-	}
-
-	Just for Printing Purpose only
-
-	c1.andThen(c2).andThen(c3).accept(t)
-	
-	
-	listObjectName.forEach(i -> { 
-									sop(i)
-								})
-
-
----------------------------
-
-iv. Supplier(I) : Return something without input i.e., Output Suppling 
-
-	interface Supplier<R>
-	{
-		R get();
-	}
-
----------------------------
-
-Two Arguments
-
-	BiPredicate(I) :
-
-		interface BiPredicate<T, U>
-		{
-			 boolean test(T t, U u);
-		}
-
-	Predicate Joining : and  or negate
-
-
-	BiFunction(I) :
-		
-		interface BiFunction<T, U, R> 
-		{
-			 R apply(T t, U u);
-		}
-		
-	Function Chaining : andThen
-
-
-	BiConsumer(I) :
-
-		interface BiConsumer<T, U> 
-		{
-			void accept(T t, U u);
-		}
-		
-	Chaining : andThen
-
-=================================================================
-
-4. * Method reference, Constructor Reference ::
-
-	Alternative to Lambda Expression. Method Reference for Code reusualibity.  :: Operator
-
-	In General, Implementation is already present, Better to Go with Method Ref
-				Otherwise Go with Lambda Expression
-
-	only Arguments Type should be same
-
-	className :: methodName
-	System.out :: println
-
-
-	* Constructor Reference :
-
-=================================================================
-
-5. Stream API : Traverse / Manipulate / Iterate the Collection Object
-	
-	Collection : Represent group of Objects as a Single Entity
-	Streams (java.util.stream.*) : Process Objects from Collection. Stream of Objects
-
-	(** I/O Streams : It is different. Stream of Binary Data **)
-
-	Stream s = c.stream(); 			c is Collection
-
-
-	Intermediate : filter(), map()
-	Terminate    : findFirst(), forEach(),  collect(Collectors.toList().. count()
-
-
-	1. Stream On Collection
-		.stream()
-		
-		.filter(predicate)  .map(function)  .findFirst()
-		
-		.sorted(Comparator) .min(Comparator) .max(Comparator)   
-		
-		.collect(Collectors.toList()) .count() .get() .toList()  .reduce()
-		
-		.ifPresent(System.out::println)
-		.forEach(Consumer c)  // For Each Element in Collection / in Stream   -> .forEach(System.out::println) 
-
-		.toArray(Object :: new)   // Collection to Array
-
-	Map Collection: 
-
-	2. Stream on Arrays
-				public static<T> Stream<T> of(T... values) {
-					return Arrays.stream(values);
-				}
-				
-	Performance is Good in Arrays (When Compared to Collections)
-				Arrays.stream(arrObject).
-
-
-	Stream Concept is Applicable - Whereever Group of Elements are Present
-								 - **Arrays, Collections, Stream**...
-
-	3.  Stream on Char
-			st.chars().mapToObj(c -> (char) c)
-			
-			String st = "pradeep";
-			st.chars() returns IntStream
-			
-			to Char
-			
-			Then use Filter.....
-
-
-Question : Difference between Map and Flatmap
-
-		Map : 		apply function for transformation
-		Flatmap : 	apply function for transformation + Flattening
-
-
-	Map : We return same no. of output values as input 	 	
-				Returns a stream consisting of the results of applying the given function to the elements of this stream.
-
-	FlatMap :   Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream 
-				produced by applying the provided mapping function to each element. 
-				Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) 
-
-					.flatMap(Collection::stream)
-					.flatMap(List::stream)
-					.flatMap(Arrays::stream)
- 
- 
- class Person {
-            String name;
-            List<String> hobbies;
-
-            public Person(String name, List<String> hobbies) {
-                this.name = name;
-                this.hobbies = hobbies;
-            }
-        }
-
-        List<Person> people = Arrays.asList(
-                new Person("Alice", Arrays.asList("Reading", "Painting")),
-                new Person("Bob", Arrays.asList("Coding", "Traveling"))
-        );
-
-        List<String> allHobbies = people.stream()
-                .flatMap(person -> person.hobbies.stream())  // Flatten the hobbies of each person
-                .collect(Collectors.toList());
-
-        System.out.println("All Hobbies: " + allHobbies);
-    }
-}
-
-
-
-reduce () -> We return only one value
-
-
-
-Question : .stream()  .parallelStream() 
-		parallelStream : Parallel Processing of Collection
-
-		
-=================================================================
-
-6. Default, Static Methods
-
-Interface :  New Updates came for method() in Interface : default, static, private methods Implementation are allowed in Interface:
-
-	1. default method : Need to add new method in Interface without effecting Implemented Classes
-					 Suppose In Interface, if we add one method, Need to add that method in all Implemented Classes. Practically Which is not possible
-
-					default method can be overrided in Implemented Class
-
-
-
-	** Object Class Methods can't be implemented by Default.  
-	** Can't extend Multiple Classes
-	   Diamond Problem Can arise. if same default method name is used in 2 Interfaces.. How can be Override? super.Interface.method()
-
-
-	** default keyword : spliterator, stream... in Collection(I)
-		 default Stream<E> stream() {
-			return StreamSupport.stream(spliterator(), false);
-		}
-
-	2. static Method :
-
-			Class : Instance. For creating Object
-			Interface : Not creating Object
-
-			Static : 
-					A method is static, For method implementation we require a Class
-					static is same/sharing across all Objects. Clearly to tell Not object Specific
-
-					Can avoid creating a Class. All Static Methods implementation can be done in Interface only
-					main() is a static : So we can use inside a Interface
-
-			These static methods contain the complete definition of the function. 
-			These methods cannot be overridden or changed in the implementation class.
-			
-		
-		
-	* Only difference between in Default & static methods in Interface?
-		Default methods can be overridden in Implemented Class, while static methods can't be overridden
-		
-=================================================================
-
-7. Date and Time API
-
-	java.sql.Date  - Not preferable
-	java.util.Date - Not preferable
-	java.text.SimpleDateFormat 	- Not preferable
-
-	joda.organisation
-
-	java.time.LocalDate  yyyy-MM-dd HH:mm:ss
-
-	LocalDate.plusDays()      LocalDate.of(yyyy, MM, dd)
-	LocalTime
-	LocalDateTime
-
-	Year  java.time.Year
-	---------------------------
-
-	Conversion ::
-	
-	*** Date with String Datatype. To convert String to LocalDate, do parse 
-	LocalDate date = LocalDate.parse("dateString", DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-
-	*** LocalDate to String
-	String formattedDate = date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-	
-	---------------------------
-	Period :: When diff b/w 2 Dates in Days
-
-	Duration :: When diff b/w 2 Dates in seconds/ns
-				
-	ChronoUnit	Instant istart = Instant.now();
-				long timeTaken = ChronoUnit.NANOS.between(istart, iend); 
-	---------------------------
-
-	java.time.ZoneId
-		ZoneId
-		ZonedDateTime
-
-=================================================================
-
-8. Optional
-	To handle NullPointerException
-	
-	Optional[324]
-	
-	.isPresent
-	.isEmpty
-	
-	.get() ==> 324
-	
-	Optional.ofNullable(Value);
-
-=================================================================
-
-9. CompletableFuture API
-	
-CompletableFutureObjects CF1 using  supplyAsync().... (CF2)...
-
-allOf(CF1, CF2)
-
-	thenAccept
-	thenRun
-
-=================================================================
-
-10. Steam & Collection
-	
-	
-	1. Convert Array into Stream with Fixed Size
-	   Stream.of(T... values)
-	   
-	2. Output List ... Input Array
-	   List.of(23,  12, 56, 78, 67)  - ListSize is Fixed
-	   Arrays.asList(23,  12, 56, 78, 67)  - ListSize is Fixed - ListView only
-	   new ArrayList<>(List.of(12, 45, 56, 67)) - ListSize is Variable - can perform remove/add operations. 
-
-	3. stream.max(comparator)
-			Use Ascending. Then max, min works correctly
-	 
-	4.  Collectors.toList() (Java 8 and onwards):
-		List<String> list = stream.collect(Collectors.toList());
-		
-		toList() (Java 16 and onwards):
-		List<String> list = stream.toList();
-		
-		The toList() method is a new method added to the Stream interface in Java 16. It's a convenient and more concise alternative
-
-
-	5. Convert Array into Streams
-	**** Arrays.stream(T... values)	 - Each value in array converted into Stream
-	******Follow stream on arrays
-	
-	
-=================================================================
-
-	---MultiThreading----
-	
-LifeCycle
-
-1. MyThread t = new MyThread();          New / Born State  
-		t.start()   - Register in Thread Scheduler
-2. Ready / Runnable
-		if Thread Scheduler allocates Processor
-3. Running
-		if run() method completes.   
-						Thread.yield() goes back to Ready/ Runnable state
-4. Dead
-
-------------------------------------------------
-
-1. Defining a Thread by Extending Thread
-
-	class MyThread extends Thread
-	{
-		public void run()
-		{
-		
-			// Code inside run is called JOB OF A THREAD
-			for (int i=0; i<10; i++)
-			{
-				sop("Child Thread")
-			}
-		
-		}
-	}
-
-
-	class ThreadDemo
-	{
-		p s v main()            					// main Thread
-		{
-													// Main Thread creates a Child Thread
-			MyThread t = new MyThread();            // Thread instantization
-			
-			t.start();                             // starting of a thread // main Thread starts Child Thread
-			
-													// We have 2 threads. main and child
-			
-			for (int i=39; i<50; i++)
-			{
-				sop("Main Thread")
-			}
-			
-		}
-	}
-
-------------------------------------------------
-
-2. Defining a Thread by implementing Runnable Interface
-
-	Runnable(I) - java.lang.* - Contains run()
-
-	class MyRunnable implements Runnable
-	{
-		p v run()
-		{
-			// Code inside run is called JOB OF A THREAD
-			for (int i=0; i<10; i++)
-			{
-				sop("Child Thread")
-			}
-			
-		}
-	}
-
-	class ThreadDemo
-	{
-		p s v main()
-		{
-			MyRunnable r = new MyRunnable();
-			Thread t = new Thread(r);   r=> Target Runnable
-			t.start();
-			
-			for (int i=39; i<50; i++)
-			{
-				sop("Main Thread")
-			}
-			
-		}
-	}
-
-=================================================================
-
-How to Read a File ?
-
-	import java.io.BufferedReader;
-	import java.io.FileReader;
-	import java.io.IOException;
-
-	public class ReadFileExample {
-		public static void main(String[] args) {
-			// Specify the path of the file to be read
-			String filePath = "path/to/your/file.txt";
-
-			try (FileReader fileReader = new FileReader(filePath);
-				 BufferedReader bufferedReader = new BufferedReader(fileReader)) {
-
-				String line;
-
-				// Read each line from the file until the end of the file is reached
-				while ((line = bufferedReader.readLine()) != null) {
-					System.out.println(line);
-				}
-
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-	}
-
-
-Java 7: Other way :
-	import java.nio.file.Files;
-	import java.nio.file.Path;
-	import java.nio.file.Paths;
-	import java.util.List;
-	import java.io.IOException;
-
-	public class ReadFileExample {
-		public static void main(String[] args) {
-			// Specify the path of the file to be read
-			String filePath = "path/to/your/file.txt";
-
-			try {
-				// Read all lines from the file into a List of Strings
-				List<String> lines = Files.readAllLines(Paths.get(filePath));
-
-				// Process each line as needed
-				for (String line : lines) {
-					System.out.println(line);
-				}
-
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-	}
-
 =================================================================
 
 JDBC Steps:	 (Java DataBase Connection)
@@ -2819,84 +2130,63 @@ Build..
 
 ===================================================================================================================================
 
-ShortCuts:
+How to Read a File ?
 
-Ctrl + L  --> Particular line in a Class
-Ctrl + O  --> Outline - All methods Name in a Class
+	import java.io.BufferedReader;
+	import java.io.FileReader;
+	import java.io.IOException;
 
-Ctrl + Shift + O -> Omit Imports - Reorder
-		  
-* debug - linebyline - breakPoint
+	public class ReadFileExample {
+		public static void main(String[] args) {
+			// Specify the path of the file to be read
+			String filePath = "path/to/your/file.txt";
 
-Ctrl + Shift + C -> Comment
+			try (FileReader fileReader = new FileReader(filePath);
+				 BufferedReader bufferedReader = new BufferedReader(fileReader)) {
 
-Ctrl + F / I -> Indentation
+				String line;
+
+				// Read each line from the file until the end of the file is reached
+				while ((line = bufferedReader.readLine()) != null) {
+					System.out.println(line);
+				}
+
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+
+Java 7: Other way :
+	import java.nio.file.Files;
+	import java.nio.file.Path;
+	import java.nio.file.Paths;
+	import java.util.List;
+	import java.io.IOException;
+
+	public class ReadFileExample {
+		public static void main(String[] args) {
+			// Specify the path of the file to be read
+			String filePath = "path/to/your/file.txt";
+
+			try {
+				// Read all lines from the file into a List of Strings
+				List<String> lines = Files.readAllLines(Paths.get(filePath));
+
+				// Process each line as needed
+				for (String line : lines) {
+					System.out.println(line);
+				}
+
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+
+
 		  
 ===================================================================================================================================
-
-Java 17 Features :
-
-1. sealed class - 
-
-	public class A		 ---> Can be Inherited by any class
-	
-	public final class B ---> Can't be Inherited by any class
-	
-	** sealed class : Can be Inherited by Few classes only and Can't be Inherited by Other classes.
-					  - permits to be written atlast
-					  - Those permitted classes - should have sealed / non-sealed / final (For interface : sealed / non-sealed) and should extends sealedClass 
-		
-					  - non-sealed : can be Inherited by any class
-					  
-----------------
-	
-	sealed class A extends Thread implements Cloneable, Serializable permits B,C {
-	
-	}
-	
-	non-sealed class B extends A {
-	
-	}
-	
-	final class C extends A {
-	
-	}
-	
-	class D extends B {
-	
-	}
-	
-----------------
-	
-	sealed interface A permits B {
-	
-	}
-	
-	non-sealed interface B extends A {
-	
-	}
-
-================================================================
-	
-
-2. record class
-
-
-
-3. switch case
-4. collectors.teeing()
-5. collectors.toList()
-6. String - transform()
-7. String - indentOf() 
-8. instantOf
-
-===================================================================================================================================
-
-
-Java 25:
-Modifier 'public' is redundant for method 'main()' since Java 25
-static void main(String[] args) 
-
-
-Java 27:
 
