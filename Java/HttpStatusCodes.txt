@@ -1,22 +1,30 @@
-1xx - informational status codes
-2xx - Successfull Response codes
+1xx — Informational - The request was received and is still being processed.
+- 100 Continue — The client may continue sending the request.
+- 101 Switching Protocols — The server is switching protocols.
 
-200 - ok
-201 - created
-204 - No content
 
-3xx - Redirectional Responses
-301 - Moved permanently
-302 - Found & 307- Temporarly redirect
+2xx — Successful - The request was successfully received, understood, and processed.
+- 200 OK — Request succeeded.
+- 201 Created — Request succeeded and created a resource.
+- 204 No Content — Request succeeded; there is no response body.
 
-4XX - Client Error Responses
-400 - Bad request
-401 - UnAuthorized
-403 - Forbidden
-404 - NOT FOUND
 
-5xx- Server Error Responses
+3xx — Redirection - The client needs to take another step, often by following a redirect.
+- 301 Moved Permanently — The resource has a new permanent URL.
+- 302 Found — The resource is temporarily available at another URL.
+- 307 Temporary Redirect — Temporary redirect; the client should keep the original HTTP method.
 
-500 - internal server
-502 - Bad gateway
-503 - service unavailables
+
+4xx — Client Errors - The request has a problem, such as invalid input, missing authentication, or a resource that cannot be found.
+- 400 Bad Request — The request is invalid or malformed.
+- 401 Unauthorized — Authentication is required or has failed. - authentication is missing or invalid
+- 403 Forbidden — The server understood the request but refuses access. - access is denied
+- 404 Not Found — The requested resource was not found.
+
+
+5xx — Server Errors - The server or an upstream service failed to complete a valid request.
+- 500 Internal Server Error — Unexpected server-side error.
+- 502 Bad Gateway — A gateway or proxy received an invalid response from an upstream server.
+- 503 Service Unavailable — The server is temporarily unable to handle the request, often due to overload or maintenance.
+
+
