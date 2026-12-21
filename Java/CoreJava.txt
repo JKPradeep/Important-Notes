@@ -12,7 +12,7 @@
 	MultiThreading
 	
 	Java  8 features
-	Java 17 features - switch case
+	Java 17 features
 	Java 21 - LTS
 	Java 25 - LTS
 	
