@@ -1,3 +1,4 @@
+
 1. Introduction to MultiThreading
 
 2. The ways to define a Thread.   1. Extending Thread    2. Implementing Runnable Interface (I)
@@ -27,18 +28,16 @@ Demo1 --- Demo9
 
    MultiTasking - Executing Multiple Tasks simultaneously
 
+	a. Process Based MultiTasking - Each Task is independent to Other Tasks. Suitable at OS level
 
-1. Process Based MultiTasking - Each Task is independent to Other Tasks. Suitable at OS level
+	b. Thread Based MultiTasking  - Each Independent Part of Same Program is Thread. All Threads execute simultaneously. Suitable at Programmatic level
 
-2. Thread Based  MultiTasking - Each Independent Part of Same Program is Thread. All Threads execute simultaneously. Suitable at Programmatic level
-
-	To reduce response time and improve performance
-
-	Due to Availability of Inbuilt APIs (Thread, Runnable(I), ThreadGroup...) in Java makes easier to develop MultiThreaded Applications in Java 
+		To reduce response time and improve performance.
+		Due to Availability of Inbuilt APIs (Thread, Runnable(I), ThreadGroup...) in Java makes easier to develop MultiThreaded Applications in Java 
 	
 ==============================================
 
-2. The ways to define a Thread.   1. Extending Thread    2. Implementing Runnable Interface (I)
+2. The ways to define a Thread.   1. Extends : Thread Class(C)   (OR)  2. Implements : Runnable Interface(I)
 
 	* class Thread implements Runnable
 	* Runnable (I) - run()
@@ -59,60 +58,45 @@ Demo1
 
 1. Defining a Thread by Extending Thread
 
-class MyThread extends Thread
-{
+class MyThread extends Thread {
 	public void run()
 	{
-	
 		// Code inside run is called JOB OF A THREAD
 		for (int i=0; i<10; i++)
 		{
 			sop("Child Thread")
 		}
-	
 	}
 }
 
-
-class ThreadDemo
-{
+class ThreadDemo {
 	p s v main()            					// main Thread
-	{
-												// Main Thread creates a Child Thread
-		MyThread t = new MyThread();            // Thread instantization
-		
-		t.start();                             // starting of a thread // main Thread starts Child Thread
-		
+	{											// Main Thread creates a Child Thread
+		MyThread t = new MyThread();            // Thread instantization	
+		t.start();                              // starting of a thread // main Thread starts Child Thread
 												// We have 2 threads. main and child
-		
 		for (int i=39; i<50; i++)
 		{
 			sop("Main Thread")
 		}
-		
 	}
 }
 
 ==============================================
 
 Thread Scheduler :
-
 	Guaranteed output may not be given (Order)
-
 	Changes RUN to RUN 
 
 ==============================================
 
 Why t.run() should not use ?
-
-	Will not create separate Thread, it executes normal method call
-	
+	Will not create separate Thread, it executes like a normal method call
 	t.start() ==> A new Thread is created for execution of run() method
 
 ==============================================
 
 start()
-
 	1. Register this Thread with Thread Scheduler
 	2. Perform all other mandatory activities
 	3. Invoke run() 
@@ -122,13 +106,17 @@ start()
 
 LifeCycle
 
-1. MyThread t = new MyThread();          New / Born State  
+1. New / Born State  
+		MyThread t = new MyThread();
 		t.start()   - Register in Thread Scheduler
+		
 2. Ready / Runnable
 		if Thread Scheduler allocates Processor
+		
 3. Running
 		if run() method completes.   
 						Thread.yield() goes back to Ready/ Runnable state
+						
 4. Dead
 
 =============================================
@@ -141,8 +129,7 @@ Demo2
 
 	Runnable(I) - java.lang.* - Contains run()
 
-class MyRunnable implements Runnable
-{
+class MyRunnable implements Runnable {
 	p v run()
 	{
 		// Code inside run is called JOB OF A THREAD
@@ -150,24 +137,21 @@ class MyRunnable implements Runnable
 		{
 			sop("Child Thread")
 		}
-		
 	}
 }
 
 
-class ThreadDemo
-{
+class ThreadDemo {
 	p s v main()
 	{
 		MyRunnable r = new MyRunnable();
-		Thread t = new Thread(r);   r=> Target Runnable
+		Thread t = new Thread(r);   		r => Target Runnable
 		t.start();
 		
 		for (int i=39; i<50; i++)
 		{
 			sop("Main Thread")
-		}
-		
+		}	
 	}
 }
 
@@ -181,13 +165,11 @@ Thread t = new Thread(Runnable r);
 Thread t = new Thread(String name);
 Thread t = new Thread(Runnable r, String name);
 
-
 Thread t = new Thread(ThreadGroup g, String name);
 Thread t = new Thread(ThreadGroup g, Runnable r);
 Thread t = new Thread(ThreadGroup g, Runnable r, String name);
 
 Thread t = new Thread(ThreadGroup g, Runnable r, String name, long stackSize);
-
 
 =============================================
 
