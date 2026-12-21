@@ -228,9 +228,7 @@ Demo6
 	run time taking for Current Thread 10000Hrs, Remaining Threads runtime 10ms but has to wait until 10000Hrs. To overcome yield() is used
 
 
-	public static native void yield()
-
-	native : Method not implemented in Java
+	public static native void yield()      (native : Method not implemented in Java)
 
 	yield.png
 
