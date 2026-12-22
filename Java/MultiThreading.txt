@@ -220,7 +220,7 @@ Thread.currentThread().setPriority(7);
 
 =============================================
 
- Methods to prevent Thread Execution 		1. yield() 			2. join()   	  3. sleep()
+Methods to prevent Thread Execution 		1. yield() 			2. join()   	  3. sleep()
 
 Demo6
 1. yield() method : To pause Current Execution Thread & to give chance for waiting Thread of same Priority
@@ -236,10 +236,10 @@ Demo6
 Demo7
 2. join() : If a Thread wants to wait until completion of some other Thread
 
-	If a Thread t1 wants to wait until completing Thread t2, then t1 has to call t2.join()
+	If a Thread t2 wants to wait until completing Thread t1, then t2 has to call t1.join()
 
-    If t1 executes t2.join() => then immediately t1 will be entered into waiting State until t2 completes
-    Once t2 completes then t1 can continue its execution
+    If t2 executes t1.join() => then immediately t2 will be entered into waiting State until t1 completes
+    Once t1 completes then t2 can continue its execution
     
     
   venue fixing activity t1
