@@ -299,9 +299,9 @@ Two Arguments
 
 * 	AutoBoxing and AutoUnboxing  int (input) -> Integer (predicate) -> int (for Calculation) -> Performance Issue, So Go for Primitive Predicate		
 	Primitive Predicate : 							 				
-	IntPredicate
-	DoublePredicate
-	LongPredicate
+					IntPredicate
+					DoublePredicate
+					LongPredicate
 
 =================================================================
 
@@ -408,7 +408,7 @@ Question : Difference between Map and Flatmap
 
         System.out.println("All Hobbies: " + allHobbies);
     }
-}
+  }
 
 reduce () -> We return only one value
 
@@ -549,8 +549,6 @@ allOf(CF1, CF2)
 
 	5. Convert Array into Streams
 		Arrays.stream(T... values)	 - Each value in array converted into Stream
-	
-	
 	
 =================================================================
 
