@@ -294,6 +294,15 @@ Two Arguments
 		
 	Chaining : andThen
 
+
+---------------------------
+
+* 	AutoBoxing and AutoUnboxing  int (input) -> Integer (predicate) -> int (for Calculation) -> Performance Issue, So Go for Primitive Predicate		
+	Primitive Predicate : 							 				
+	IntPredicate
+	DoublePredicate
+	LongPredicate
+
 =================================================================
 
 4. * Method reference, Constructor Reference ::
@@ -322,26 +331,24 @@ Two Arguments
 
 	Stream s = c.stream(); 			c is Collection
 
-
 	Intermediate : filter(), map()
-	Terminate    : findFirst(), forEach(),  collect(Collectors.toList().. count()
+	Terminate    : findFirst(), forEach(), collect(Collectors.toList()), count()
 
 
 	1. Stream On Collection
 		.stream()
 		
-		.filter(predicate)  .map(function)  .findFirst()
+		.filter(predicate)  .map(function)   .findFirst()
 		
 		.sorted(Comparator) .min(Comparator) .max(Comparator)   
 		
 		.collect(Collectors.toList()) .count() .get() .toList()  .reduce()
 		
 		.ifPresent(System.out::println)
-		.forEach(Consumer c)  // For Each Element in Collection / in Stream   -> .forEach(System.out::println) 
+		.forEach(Consumer c)  	   // For Each Element in Collection / in Stream   -> .forEach(System.out::println) 
 
 		.toArray(Object :: new)   // Collection to Array
 
-	Map Collection: 
 
 	2. Stream on Arrays
 				public static<T> Stream<T> of(T... values) {
@@ -352,8 +359,7 @@ Two Arguments
 				Arrays.stream(arrObject).
 
 
-	Stream Concept is Applicable - Whereever Group of Elements are Present
-								 - **Arrays, Collections, Stream**...
+	Stream Concept is Applicable - Whereever Group of Elements are Present - **Arrays, Collections, Stream**...
 
 	3.  Stream on Char
 			st.chars().mapToObj(c -> (char) c)
@@ -372,16 +378,13 @@ Question : Difference between Map and Flatmap
 		Flatmap : 	apply function for transformation + Flattening
 
 
-	Map : We return same no. of output values as input 	 	
+	Map :    	We return same no. of output values as input 	 	
 				Returns a stream consisting of the results of applying the given function to the elements of this stream.
 
-	FlatMap :   Returns a stream consisting of the results of replacing each element of this stream with the contents of a mapped stream 
-				produced by applying the provided mapping function to each element. 
-				Each mapped stream is closed after its contents have been placed into this stream. (If a mapped stream is null an empty stream is used, instead.) 
-
-					.flatMap(Collection::stream)
-					.flatMap(List::stream)
-					.flatMap(Arrays::stream)
+	FlatMap : 
+				.flatMap(Collection::stream)
+				.flatMap(List::stream)
+				.flatMap(Arrays::stream)
  
  
  class Person {
@@ -394,12 +397,12 @@ Question : Difference between Map and Flatmap
             }
         }
 
-        List<Person> people = Arrays.asList(
+        List<Person> persons = Arrays.asList(
                 new Person("Alice", Arrays.asList("Reading", "Painting")),
                 new Person("Bob", Arrays.asList("Coding", "Traveling"))
         );
 
-        List<String> allHobbies = people.stream()
+        List<String> allHobbies = persons.stream()
                 .flatMap(person -> person.hobbies.stream())  // Flatten the hobbies of each person
                 .collect(Collectors.toList());
 
@@ -407,14 +410,10 @@ Question : Difference between Map and Flatmap
     }
 }
 
-
-
 reduce () -> We return only one value
 
-
-
-Question : .stream()  .parallelStream() 
-		parallelStream : Parallel Processing of Collection
+Question :  .stream()  .parallelStream() 
+					   .parallelStream : Parallel Processing of Collection
 
 		
 =================================================================
@@ -424,11 +423,9 @@ Question : .stream()  .parallelStream()
 Interface :  New Updates came for method() in Interface : default, static, private methods Implementation are allowed in Interface:
 
 	1. default method : Need to add new method in Interface without effecting Implemented Classes
-					 Suppose In Interface, if we add one method, Need to add that method in all Implemented Classes. Practically Which is not possible
+					    Suppose In Interface, if we add one method, Need to add that method in all Implemented Classes. Practically Which is not possible
 
-					default method can be overrided in Implemented Class
-
-
+						default method can be overrided in Implemented Class
 
 	** Object Class Methods can't be implemented by Default.  
 	** Can't extend Multiple Classes
@@ -452,8 +449,8 @@ Interface :  New Updates came for method() in Interface : default, static, priva
 					Can avoid creating a Class. All Static Methods implementation can be done in Interface only
 					main() is a static : So we can use inside a Interface
 
-			These static methods contain the complete definition of the function. 
-			These methods cannot be overridden or changed in the implementation class.
+					These static methods contain the complete definition of the function. 
+					These methods cannot be overridden or changed in the implementation class.
 			
 		
 		
@@ -470,9 +467,9 @@ Interface :  New Updates came for method() in Interface : default, static, priva
 
 	joda.organisation
 
-	java.time.LocalDate  yyyy-MM-dd HH:mm:ss
+	java.time.LocalDate  		yyyy-MM-dd HH:mm:ss
 
-	LocalDate.plusDays()      LocalDate.of(yyyy, MM, dd)
+	LocalDate.plusDays()        LocalDate.of(yyyy, MM, dd)
 	LocalTime
 	LocalDateTime
 
@@ -551,235 +548,10 @@ allOf(CF1, CF2)
 
 
 	5. Convert Array into Streams
-	**** Arrays.stream(T... values)	 - Each value in array converted into Stream
-	******Follow stream on arrays
+		Arrays.stream(T... values)	 - Each value in array converted into Stream
+	
 	
 	
 =================================================================
-
-
-
-java.util.function.* Package
-=================================================================
-
-FunctionalInterface : An Interface contains only one Abstract Method is called FunctionalInterface
-					 	 & Can consists any No. of Default/ Static methods
-					 	 	
-=================================================================
-
-Predefined FunctionalInterface - Predicate, Function..
-
-java.util.function package
----------------------------
-
-		Single Argument Predefined Functional Interfaces
-		
-		Predicate
-		Function
-		Consumer
-		
-		Supplier
-		
-		---------------------
-		
-		Two Argument Predefined Functional Interfaces
-		
-		BiPredicate
-		BiFunction
-		BiConsumer
-		
-		BiSupplier - Doesn't Exist. Not possible to return 2 responses
-		---------------------
-		
-		Primitive Predefined Functional Interfaces
-		
-		IntPredicate
-		IntFunction
-		IntConsumer
-		
-		IntSupplier
----------------------------
-
-
-1. Predicate(I) : Return Type Boolean
-	Conditional Check
-	
-	interface Predicate<T>
-	{
-		boolean test (T t);
-	}
-	
-
-Predicate Joining
-
-Predicate p1
-Predicate p2
-
-p1.and(p2) - Short Circuiting AND - if One false => Whole Condition False - Won't Check Next Conditions
-p1.or(p2)  - Short Circuiting OR -  if One true  => Whole Condition True  - Won't Check Next Conditions
-p1.negate()
-
----------------------------
-
-
-2. Function(I)  : Return Type R
-
-	interface Function<T, R>
-	{
-		R apply (T t);
-	}
-
-Performing some operation on Input(T) and returning Result(R)
-
-
-Function Chaining:
-
-Function f1
-Function f2
-
-f1.andThen(f2).apply(i)  // First f1 and the result followed by f2
-
-f1.compose(f2).apply(i)  // First f2 and the result followed by f1
-
-In General
-f1.andThen(f2).andThen(f3).apply(i)  // First f1 and then f2  and then f3  will be applied
-
----------------------------
-
-3. Consumer(I) : Return Type void : Won't return anything i.e., input consuming
-
-	interface Consumer<T>
-	{
-		void accept(T t);
-	}
-
-Just for Printing Purpose only
-
-
-c1.andThen(c2).andThen(c3).accept(t)
-
----------------------------
-
-4. Supplier(I) : Return something without input i.e., Output Suppling 
-
-	interface Supplier<R>
-	{
-		R get();
-	}
-
----------------------------
-
-Two Arguments
-
-BiPredicate(I) :
-
-	interface BiPredicate<T, U>
-	{
-		 boolean test(T t, U u);
-	}
-
-Predicate Joining : and  or negate
-
-
-BiFunction(I) :
-	
-	interface BiFunction<T, U, R> 
-	{
-		 R apply(T t, U u);
-	}
-	
-Function Chaining : andThen
-
-
-BiConsumer(I) :
-
-	interface BiConsumer<T, U> 
-	{
-		void accept(T t, U u);
-	}
-	
-Chaining : andThen
-
----------------------------
-
-AutoBoxing and AutoUnboxing  int (input) -> Integer (predicate) -> int (for Calculation) -> Performance Issue, So Go for Primitive Predicate		
-
-
-Primitive Predicate : 							 				
-IntPredicate
-DoublePredicate
-LongPredicate
-
-
-Primitive Function :
-I - int
-D - double
-L - long
-A - Return Type Anything
-
-IntFunction<I, A>
-DoubleFunction<D, A>
-LongFunction<L, A>
-
-IntToDoubleFunction
-IntToLongFunction
-DoubleToIntFunction<D, I>   int applyAsInt(double )
-DoubleToLongFunction
-LongToIntFunction
-LongToDoubleFunction
-
-
-ToIntFunction<A, I>   int applyAsInt(A ) 
-ToDoubleFunction
-ToLongFunction
-
-ToIntBiFunction<A1,A2, I>   int applyAsInt(A1, A2) 
-ToDoubleBiFunction
-ToLongBiFunction
-
-
-
-
-Primitive Consumer : 							 				
-IntConsumer
-DoubleConsumer
-LongConsumer
-
-ObjIntConsumer
-ObjDoubleConsumer : Similar to BiConsumer . First arg: A, Second Arg: Double
-ObjLongConsumer
-
-
-Primitive Supplier :
-BooleanSupplier : getAsBoolean()						 				
-IntSupplier
-DoubleSupplier
-LongSupplier
-
----------------------------
-
-Specialized Function:
-
-UnaryOperator(I) <T, T>: Child Class to FunctionInterface
-If Input and Output type is Same => Go for UnaryOperator
-
-Primitive UnaryOperator : 							 				
-IntUnaryOperator
-DoubleUnaryOperator
-LongUnaryOperator
-
-
-BinaryOperator(I) <T,T,T>: Child Class to BiFunctionInterface
-If Both Input Types and Output type is also same => Go for BinaryOperator
-
-
-Primitive BinaryOperator : 							 				
-IntBinaryOperator
-DoubleBinaryOperator
-LongBinaryOperator
-
-
-=================================================================
-
 
 
