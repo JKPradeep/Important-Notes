@@ -227,7 +227,6 @@ Demo6
 
 	run time taking for Current Thread 10000Hrs, Remaining Threads runtime 10ms but has to wait until 10000Hrs. To overcome yield() is used
 
-
 	public static native void yield()      (native : Method not implemented in Java)
 
 	yield.png
@@ -242,14 +241,13 @@ Demo7
     Once t1 completes then t2 can continue its execution
     
     
-  venue fixing activity t1
-  wedding cards Printing t2 ... t1.join()
-  wedding cards distribution t3 ... t2.join()
-  
-  public final void join() throws InterruptedException
-  public final void join(long ms)		- Waiting until time long ms. 
-  public final void join(long ms, int ns)
-
+	  venue fixing activity t1
+	  wedding cards Printing t2 ... t1.join()
+	  wedding cards distribution t3 ... t2.join()
+	  
+	  public final void join() throws InterruptedException
+	  public final void join(long ms)		- Wait until 'time long ms'. 
+	  public final void join(long ms, int ns)
 
 	InterruptedException. It is a Checked Exception. 
 
@@ -308,13 +306,11 @@ From Demo10  ---------- Synchronization
 	Multiple Threads operating on same Java Object simultaneously ==> We may get DataInconsistency problem  - ***Race Condition***
 	==> To avoid, we use Synchronization
 	
-	synchronized is the modifier Applicable for Methods / Blocks (but not for classes/ variables)
-	
+	Generally, synchronized is the modifier Applicable for Methods / Blocks (but not for classes/ variables)
 	If method or block declared as synchronized -> only one Thread is allowed to execute that method or block on given object
 
 
 Disadvantages: Waiting Time for Threads will increase
-
 	Internally 'lock' concept is used in Synchronization 
 	lock concept is based on Object ==>   t1 -> l(obj)
 	
@@ -325,37 +321,29 @@ Disadvantages: Waiting Time for Threads will increase
 
 Object ----> 1. synchronized Area  2. nonsynchronized Area 
 
-
-
 Train Ticket - Booking Ticket
-synchronized methods {
-	Object state will change - Add/ Delete / Modify/ Replace / Remove
-}
-Only one Thread at a time
-
-
+	synchronized methods {
+		Object state will change - Add/ Delete / Modify/ Replace / Remove
+	}
+	Only one Thread at a time
 
 
 Train Ticket - Check Availabilty of Tickets
-nonsynchronized methods {
-	Object state won't change - Read Operation
-}
-Multiple Threads at a time
-
-
-
-class ReservationSystem{
-
-	nonsynchronized checkAvailblity{
-	
+	nonsynchronized methods {
+		Object state won't change - Read Operation
 	}
+	Multiple Threads at a time
 
+
+class ReservationSystem {
+	nonsynchronized checkAvailblity{
+		--------
+	}
 
 	synchronized bookTicket{
-	
+		--------
 	}
 }
-
 
 -----------
 
@@ -366,17 +354,13 @@ Demo11
 synchronized Block:
 
 A few lines are required synchronization -> Enclose those lines as Synchronized block (than synchronized method)
-
 We can declare synchronized Block as follows
-
-
 1. To get Lock of Current Object
 
 	synchronized (this){
 		---
 		---
 	}
-
 
 2. To get Lock of Particular Object b
 	
@@ -444,18 +428,14 @@ interThreadWait.png
 Demo15
 
 DeadLock :
-	If 2 Threads are waiting for each other forever.
-	By using synchronized keyword, we can overcome Deadlock
-
 
 =============================================
-
 
 DeadLock Vs Starvation :
 
 DeadLock : 	Long waiting where waiting never ends
 Starvation : Long waiting where waiting ends	
-				1Crore Threads. 
+				1 Crore Threads. 
 				1 Thread -> Priority 1
 				Remaining Threads -> Priority 10
 
@@ -488,7 +468,7 @@ Java MultiThreading is implemented in 2 models
 	The Thread completely managed by Jvm without taking underlying support of OS. Here few OS only supports like SUN Solaries
  
 2. Native OS model - 
-	The Thread which is managed by Jvm with the help of underlying support of OS. eg:- windOwS OS
+	The Thread which is managed by Jvm with the help of underlying support of OS. eg:- windowS OS
 
 
 ==============================================
