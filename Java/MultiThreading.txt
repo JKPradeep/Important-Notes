@@ -159,28 +159,28 @@ class ThreadDemo {
 
 Thread Class Constructors :
 
-Thread t = new Thread();
-Thread t = new Thread(Runnable r);
+	Thread t = new Thread();
+	Thread t = new Thread(Runnable r);
 
-Thread t = new Thread(String name);
-Thread t = new Thread(Runnable r, String name);
+	Thread t = new Thread(String name);
+	Thread t = new Thread(Runnable r, String name);
 
-Thread t = new Thread(ThreadGroup g, String name);
-Thread t = new Thread(ThreadGroup g, Runnable r);
-Thread t = new Thread(ThreadGroup g, Runnable r, String name);
+	Thread t = new Thread(ThreadGroup g, String name);
+	Thread t = new Thread(ThreadGroup g, Runnable r);
+	Thread t = new Thread(ThreadGroup g, Runnable r, String name);
 
-Thread t = new Thread(ThreadGroup g, Runnable r, String name, long stackSize);
+	Thread t = new Thread(ThreadGroup g, Runnable r, String name, long stackSize);
 
 =============================================
 
 Demo3: Name of a Thread
 
-Thread.currentThread().getName()
+	Thread.currentThread().getName()
 
-Thread t1 = new Thread();
-t1.getName()
+	Thread t1 = new Thread();
+	t1.getName()
 
-Thread.currentThread().setName("Thread-11-pk");
+	Thread.currentThread().setName("Thread-11-pk");
 
 =============================================
 
@@ -188,35 +188,33 @@ Demo4, Demo5:
 
 Thread Priorities :
 
-Valid Priority Range from 1 to 10
+	Valid Priority Range from 1 to 10
+		Thread MIN Priority : 1
+		Thread NORMAL Priority : 5
+		Thread MAX Priority : 10
 
-	Thread MIN Priority : 1
-	Thread NORMAL Priority : 5
-	Thread MAX Priority : 10
+	Thread Scheduler will use Priorities in allocating Processor
 
-Thread Scheduler will use Priorities in allocating Processor
+	If 2 threads having same Priority, then we can't expect exact Execution Order
 
-If 2 threads having same Priority, then we can't expect exact Execution Order
+	public final int getPriority()
+	public final void setPriority(int P)
 
-public final int getPriority()
-public final void setPriority(int P)
-
-RE : IllegalArgumentException
-
-
-Default Priority for main Thread is 5
-All remaining Threads Default Priority is inherited from Parent to Child   // Inherited from Parent Thread
+	RE : IllegalArgumentException
 
 
-Thread.currentThread().getPriority();
-
-Thread t1 = new Thread();
-t1.getPriority()
-
-Thread.currentThread().setPriority(7);
+	Default Priority for main Thread is 5
+	All remaining Threads Default Priority is inherited from Parent to Child   // Inherited from Parent Thread
 
 
-// Some OS ThreadPriorities may not work - Need to get Patch
+	Thread.currentThread().getPriority();
+
+	Thread t1 = new Thread();
+	t1.getPriority()
+
+	Thread.currentThread().setPriority(7);
+
+	// Some OS ThreadPriorities may not work - Need to get Patch
 
 =============================================
 

@@ -75,9 +75,10 @@
 	IDE : Eclipse / STS / IntelliJ
 	Integrated Development Environment
 	
-	Code Formatting : Ctrl+Alt+L
-	Remove / Omit Unused Imports: Ctrl+Alt+O
-	System.out.println -> sout + TAB
+	IntelliJ:
+		Code Formatting : Ctrl+Alt+L
+		Remove / Omit Unused Imports: Ctrl+Alt+O
+		System.out.println -> sout + TAB
 	
 	Eclipse ShortCuts:
 		Ctrl + L  --> Particular line in a Class
